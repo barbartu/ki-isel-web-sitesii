@@ -1,0 +1,280 @@
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #0b0b0b;
+    color: #b3b3b3;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+#ana-kapsayici {
+    width: 960px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.ust-bar {
+    padding-bottom: 30px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.sag-etiket {
+    float: right;
+}
+
+.giris-bolumu {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+h1 {
+    color: #ff4b4b;
+    font-size: 46px;
+    margin-bottom: 15px;
+}
+
+.aciklama {
+    width: 450px;
+    line-height: 1.6;
+    margin-bottom: 35px;
+}
+
+.kucuk-baslik {
+    font-size: 11px;
+    margin-bottom: 10px;
+}
+
+.hizli-menu {
+    list-style-type: none;
+}
+
+.hizli-menu li {
+    display: inline-block;
+    width: 135px;
+    margin-right: 10px;
+}
+
+.hizli-menu a {
+    display: block;
+    background-color: #141414;
+    border: 1px solid #262626;
+    border-radius: 6px;
+    padding: 12px;
+    color: #888888;
+    text-decoration: none;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.hizli-menu a strong {
+    color: #ff4b4b;
+    font-size: 13px;
+    transition: color 0.3s ease;
+}
+
+.hizli-menu a:hover {
+    border-color: #ff4b4b;
+    color: #ffffff;
+}
+
+.hizli-menu a:hover strong {
+    color: #ffffff;
+}
+
+.ayirici {
+    border: 0;
+    border-top: 1px solid #1f1f1f;
+    margin: 30px 0;
+}
+
+.bolum-no {
+    color: #ff4b4b;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+h2 {
+    color: #ff4b4b;
+    font-size: 26px;
+    margin-top: 5px;
+    margin-bottom: 20px;
+}
+
+.uc-sutun-tablo, .iki-sutun-tablo {
+    width: 100%;
+    border-spacing: 15px;
+}
+
+.kart {
+    background-color: #141414;
+    border: 1px solid #262626;
+    border-radius: 8px;
+    padding: 20px;
+    vertical-align: top;
+    width: 33%;
+    transition: all 0.3s ease;
+}
+
+.kart:hover,
+.kart:hover h3,
+.kart:hover p,
+.kart:hover span,
+.kart:hover strong {
+    color: #ffffff;
+    transition: color 0.3s ease;
+}
+
+.kart:hover {
+    border-color: #ff4b4b;
+}
+
+.kart h3 {
+    color: #ff4b4b;
+    font-size: 18px;
+    margin-bottom: 10px;
+    transition: color 0.3s ease;
+}
+
+.kart p {
+    line-height: 1.5;
+    margin-bottom: 12px;
+    transition: color 0.3s ease;
+}
+
+.ic-kutu {
+    background-color: #1a1a1a;
+    border: 1px solid #2e2e2e;
+    border-radius: 5px;
+    padding: 10px;
+    margin-bottom: 8px;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.ic-kutu:hover,
+.ic-kutu:hover strong,
+.ic-kutu:hover span {
+    color: #ffffff;
+    border-color: #ff4b4b;
+}
+
+.ic-kutu strong {
+    color: #ff4b4b;
+    transition: color 0.3s ease;
+}
+
+.etiket {
+    display: inline-block;
+    background-color: #1f1f1f;
+    border: 1px solid #333333;
+    color: #d4d4d4;
+    padding: 4px 8px;
+    margin: 3px 2px;
+    border-radius: 4px;
+    font-size: 11px;
+    transition: all 0.3s ease;
+}
+
+.etiket:hover {
+    color: #ffffff;
+    border-color: #ff4b4b;
+}
+
+.proje-gorsel {
+    background-color: #1f1212;
+    border: 1px solid #3d1c1c;
+    height: 90px;
+    line-height: 90px;
+    text-align: center;
+    color: #ff4b4b;
+    font-size: 20px;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+.proje-gorsel:hover {
+    color: #ffffff;
+    border-color: #ff4b4b;
+}
+
+.inceleme {
+    font-size: 12px;
+    margin-top: 10px;
+    border-top: 1px solid #262626;
+    padding-top: 10px;
+    transition: color 0.3s ease;
+}
+
+.inceleme strong {
+    color: #ff4b4b;
+    transition: color 0.3s ease;
+}
+
+.vurgu-kart {
+    border-color: #5c2323;
+    width: 40%;
+}
+
+.buyuk-dil {
+    font-size: 28px !important;
+    margin-top: 10px;
+}
+
+.iletisim-sol {
+    width: 35%;
+    vertical-align: top;
+    padding-right: 20px;
+}
+
+.iletisim-sag {
+    width: 65%;
+}
+
+form label {
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+form input[type="text"],
+form input[type="email"],
+form textarea {
+    width: 95%;
+    background-color: #0f0f0f;
+    border: 1px solid #2b2b2b;
+    border-radius: 5px;
+    padding: 10px;
+    color: #ffffff;
+    margin-top: 5px;
+    font-family: Arial, sans-serif;
+    transition: all 0.3s ease;
+}
+
+form input[type="text"]:hover,
+form input[type="email"]:hover,
+form textarea:hover {
+    border-color: #ff4b4b;
+}
+
+.gonder-btn {
+    background-color: #ff4b4b;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    float: right;
+    transition: all 0.3s ease;
+}
+
+.gonder-btn:hover {
+    background-color: #d93838;
+    color: #ffffff;
+}
