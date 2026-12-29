@@ -2,178 +2,617 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Batuhan Uçar - Kişisel Portföy</title>
-    <link rel="stylesheet" href="1sayfa.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #090909;
+            color: #9e9e9e;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        #ana-kapsayici {
+            max-width: 1040px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 24px 20px 40px;
+        }
+
+        .ust-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 24px;
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            color: #8c8c8c;
+        }
+
+        .sol-etiket {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .mini-ikon {
+            width: 10px;
+            height: 10px;
+            border: 1px solid #ff4b4b;
+            display: inline-block;
+            position: relative;
+        }
+
+        .mini-ikon::after {
+            content: "";
+            width: 4px;
+            height: 4px;
+            background-color: #ff4b4b;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+        }
+
+        .sag-etiket {
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            color: #7c7c7c;
+        }
+
+        .giris-bolumu {
+            padding: 12px 0 36px;
+        }
+
+        .giris-ust {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 28px;
+            margin-bottom: 24px;
+        }
+
+        .giris-metin {
+            max-width: 540px;
+        }
+
+        h1 {
+            color: #ff4b4b;
+            font-size: 52px;
+            line-height: 1.06;
+            letter-spacing: -1px;
+            margin-bottom: 18px;
+        }
+
+        .aciklama {
+            max-width: 430px;
+            color: #8f8f8f;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .radar-kutu {
+            width: 240px;
+            height: 240px;
+            flex-shrink: 0;
+        }
+
+        .radar-svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .nisan-kose {
+            fill: none;
+            stroke: #383838;
+            stroke-width: 1.4;
+        }
+
+        .radar-halka {
+            fill: none;
+            stroke: #262626;
+            stroke-width: 1;
+        }
+
+        .radar-halka-koyu {
+            fill: none;
+            stroke: #1c1c1c;
+            stroke-width: 1;
+        }
+
+        .radar-eksen {
+            stroke: #1f1f1f;
+            stroke-width: 1;
+        }
+
+        .radar-arti {
+            stroke: #ff4b4b;
+            stroke-width: 1.4;
+        }
+
+        .radar-nokta {
+            fill: #ff4b4b;
+        }
+
+        .kucuk-baslik {
+            font-size: 10px;
+            letter-spacing: 1.2px;
+            color: #787878;
+            margin-bottom: 10px;
+        }
+
+        .hizli-menu {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 10px;
+        }
+
+        .hizli-menu a {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 68px;
+            background-color: #111111;
+            border: 1px solid #202020;
+            border-radius: 6px;
+            padding: 10px 12px;
+            text-decoration: none;
+            color: #777777;
+            transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .menu-ust {
+            display: flex;
+            justify-content: space-between;
+            font-size: 10px;
+            color: #6f6f6f;
+            margin-bottom: 10px;
+        }
+
+        .hizli-menu a strong {
+            color: #ff4b4b;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .hizli-menu a:hover {
+            border-color: #ff4b4b;
+            background-color: #151111;
+            color: #ffffff;
+        }
+
+        .hizli-menu a:hover strong,
+        .hizli-menu a:hover .menu-ust {
+            color: #ffffff;
+        }
+
+        .ayirici {
+            border: 0;
+            border-top: 1px solid #1b1b1b;
+            margin: 28px 0;
+        }
+
+        .bolum-baslik-satiri {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 18px;
+        }
+
+        .bolum-no {
+            display: block;
+            color: #ff4b4b;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        h2 {
+            color: #ff4b4b;
+            font-size: 28px;
+            line-height: 1.2;
+            margin-top: 4px;
+        }
+
+        .grid-uc {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+        }
+
+        .grid-iki {
+            display: grid;
+            grid-template-columns: 1fr 1.6fr;
+            gap: 14px;
+        }
+
+        .kart {
+            background-color: #111111;
+            border: 1px solid #202020;
+            border-radius: 8px;
+            padding: 18px;
+            transition: border-color 0.25s ease;
+        }
+
+        .kart:hover {
+            border-color: #3a1d1d;
+        }
+
+        .kart h3 {
+            color: #ff4b4b;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .kart p {
+            color: #8f8f8f;
+            font-size: 12.5px;
+            line-height: 1.55;
+        }
+
+        .alt-yazi {
+            font-size: 11.5px;
+            color: #777777;
+            margin-bottom: 12px;
+        }
+
+        .ic-kutu {
+            background-color: #151515;
+            border: 1px solid #222222;
+            border-radius: 5px;
+            padding: 10px 12px;
+            margin-bottom: 8px;
+        }
+
+        .ic-kutu strong {
+            display: block;
+            color: #ff4b4b;
+            font-size: 12px;
+            margin-bottom: 2px;
+        }
+
+        .ic-kutu span {
+            display: block;
+            color: #7d7d7d;
+            font-size: 11px;
+        }
+
+        .etiket-grup {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .etiket {
+            background-color: #171717;
+            border: 1px solid #262626;
+            color: #b5b5b5;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+        }
+
+        .proje-karti {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .proje-gorsel {
+            background: radial-gradient(circle at center, rgba(255, 75, 75, 0.14), rgba(17, 17, 17, 0.95) 72%);
+            border: 1px solid #241717;
+            border-radius: 6px;
+            height: 115px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 14px;
+            overflow: hidden;
+        }
+
+        .proje-svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .svg-cizgi {
+            fill: none;
+            stroke: #3d3d3d;
+            stroke-width: 1.2;
+        }
+
+        .svg-cizgi-kirmizi {
+            stroke: #ff4b4b;
+            stroke-width: 1.6;
+        }
+
+        .svg-nokta {
+            fill: #ff4b4b;
+        }
+
+        .proje-ust {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 8px;
+        }
+
+        .proje-no {
+            font-size: 10px;
+            color: #666666;
+        }
+
+        .proje-karti p {
+            margin-bottom: 12px;
+        }
+
+        .inceleme {
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px solid #1e1e1e;
+        }
+
+        .inceleme-etiket {
+            display: block;
+            color: #ff4b4b;
+            font-size: 10.5px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .inceleme p {
+            margin-bottom: 0;
+            font-size: 11.5px;
+            color: #7c7c7c;
+        }
+
+        .vurgu-kart {
+            border-color: #4a1c1c;
+            background: linear-gradient(180deg, #191010 0%, #111111 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .dil-ust {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .vurgu-rozet {
+            background-color: #241313;
+            border: 1px solid #4d2222;
+            color: #ff5a5a;
+            font-size: 10px;
+            padding: 3px 8px;
+            border-radius: 4px;
+        }
+
+        .dil-kisaltma {
+            font-size: 10px;
+            color: #6f6f6f;
+        }
+
+        .buyuk-dil {
+            font-size: 32px !important;
+            line-height: 1.1;
+            margin-bottom: 8px !important;
+        }
+
+        .kesikli-cizgi {
+            border-top: 1px dashed #6b2424;
+            margin-top: 18px;
+        }
+
+        .dil-satir {
+            margin-bottom: 16px;
+        }
+
+        .dil-satir:last-child {
+            margin-bottom: 0;
+        }
+
+        .dil-baslik {
+            color: #8c8c8c !important;
+            font-size: 11.5px !important;
+            margin-bottom: 8px !important;
+        }
+
+        .iletisim-karti {
+            display: grid;
+            grid-template-columns: 1fr 1.65fr;
+            gap: 28px;
+            align-items: start;
+        }
+
+        .iletisim-ikon-kutu {
+            width: 28px;
+            height: 28px;
+            border-radius: 5px;
+            background-color: #1c1212;
+            border: 1px solid #3c1c1c;
+            color: #ff4b4b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .form-ikili {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .form-grup {
+            margin-bottom: 12px;
+        }
+
+        form label {
+            display: block;
+            color: #8d8d8d;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        form input[type="text"],
+        form input[type="email"],
+        form textarea {
+            width: 100%;
+            background-color: #0d0d0d;
+            border: 1px solid #1f1f1f;
+            border-radius: 5px;
+            padding: 9px 11px;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 12px;
+            transition: border-color 0.2s ease;
+        }
+
+        form input::placeholder,
+        form textarea::placeholder {
+            color: #555555;
+        }
+
+        form input:focus,
+        form textarea:focus {
+            outline: none;
+            border-color: #ff4b4b;
+        }
+
+        .form-bildirim {
+            font-size: 12px;
+            min-height: 18px;
+            margin-bottom: 8px;
+        }
+
+        .form-hata {
+            color: #ff6b6b;
+        }
+
+        .form-basari {
+            color: #4ade80;
+        }
+
+        .form-alt {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .gonder-btn {
+            background-color: #ff4b4b;
+            color: #ffffff;
+            border: none;
+            border-radius: 5px;
+            padding: 9px 16px;
+            font-size: 11.5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: background-color 0.2s ease;
+        }
+
+        .gonder-btn:hover {
+            background-color: #e03a3a;
+        }
+
+        .alt-bilgi {
+            text-align: center;
+            padding-top: 28px;
+            font-size: 11px;
+            color: #5c5c5c;
+        }
+
+        #yukariCik {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid #ff4b4b;
+            background-color: #111111;
+            color: #ff4b4b;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+        }
+
+        #yukariCik:hover {
+            background-color: #ff4b4b;
+            color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .hizli-menu {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .grid-uc {
+                grid-template-columns: 1fr;
+            }
+
+            .grid-iki,
+            .iletisim-karti {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .giris-ust {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .radar-kutu {
+                width: 190px;
+                height: 190px;
+            }
+
+            h1 {
+                font-size: 38px;
+            }
+
+            .hizli-menu {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-ikili {
+                grid-template-columns: 1fr;
+            }
+
+            .gonder-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <div id="ana-kapsayici">
 
-        <div class="ust-bar">
-            <span class="sol-etiket">KİŞİSEL PORTFÖY</span>
+        <!-- Üst Bar -->
+        <header class="ust-bar">
+            <span class="sol-etiket"><span class="mini-ikon"></span> KİŞİSEL PORTFÖY</span>
             <span class="sag-etiket">TASARIM / GELİŞTİRME</span>
-        </div>
+        </header>
 
-        <div class="giris-bolumu">
-            <h1>Merhabalar ben <br> Batuhan Uçar</h1>
-            <p class="aciklama">sayfama hoşgeldiniz bu sayfamda size kusursuz bir hizmet sunmak için hazırım fikirleriniz olabilir ama belki kodlama bilmiyorsanız sorun değil sizin yerinize ben yzarım siz bulun ben yazayım .</p>
-            
-            <p class="kucuk-baslik">HIZLI ERİŞİM</p>
-            <ul class="hizli-menu">
-                <li><a href="#hakkimda">01 <br> <strong>Hakkımda</strong></a></li>
-                <li><a href="#hakkimda">02 <br> <strong>Eğitimler</strong></a></li>
-                <li><a href="#hakkimda">03 <br> <strong>Yetenekler</strong></a></li>
-                <li><a href="#projeler">04 <br> <strong>Projeler</strong></a></li>
-                <li><a href="#diller">05 <br> <strong>Diller</strong></a></li>
-                <li><a href="#iletisim">06 <br> <strong>İletişim</strong></a></li>
-            </ul>
-        </div>
-
-        <hr class="ayirici">
-
-        <div id="hakkimda" class="bolum">
-            <span class="bolum-no">— 01 / PROFİL</span>
-            <h2>Hakkımda & Eğitimler & Yetenekler</h2>
-
-            <table class="uc-sutun-tablo">
-                <tr>
-                    <td class="kart">
-                        <h3>Hakkımda</h3>
-                        <p>merhabalar Ben Batuhan Uçar.web Tasarım ile geliştirmenin kesişiminde, kullanımı kolay ve detayları özenle düşünülmüş web arayüzleri üretmeye odaklanıyorum.</p>
-                    </td>
-                    <td class="kart">
-                        <h3>Eğitimler</h3>
-                        <p class="alt-yazi">İlgili gelişim alanları</p>
-                        <div class="ic-kutu">
-                            <strong>Web Geliştirme</strong><br>
-                            <span>Programlama temelleri</span>
-                            <span>HTML/CSS temelleri</span>
-                        </div>
-                        <div class="ic-kutu">
-                            <strong>Arayüz Tasarımı</strong><br>
-                            <span>Kullanıcı deneyimi odaklı</span>
-                            <span>temel html/css kullanıcı odaklı</span>
-                        </div>
-                    </td>
-                    <td class="kart">
-                        <h3>Yetenekler</h3>
-                        <p class="alt-yazi">Tasarım ve ön yüz geliştirme</p>
-                        <span class="etiket">Figma</span>
-                        <span class="etiket">UI Tasarımı</span>
-                        <span class="etiket">Prototipleme</span>
-                        <span class="etiket">React</span>
-                        <span class="etiket">c+</span>
-                        <span class="etiket">Duyarlı Tasarım</span>
-                        <span class="etiket">HTML</span>
-                        <span class="etiket">CSS</span>
-                        <span class="etiket">python</span>
-                    </td>
-                </tr>
-            </table>
-        </div>
-
-        <hr class="ayirici">
-
-        <div id="projeler" class="bolum">
-            <span class="bolum-no">— 02 / ÇALIŞMALAR</span>
-            <h2>Projelerim</h2>
-
-            <table class="uc-sutun-tablo">
-                <tr>
-                    <td class="kart">
-                        <div class="proje-gorsel">01</div>
-                        <h3>spor salonu</h3>
-                        <p>Bir çok spor salonun sorunu olan sistem gecikmesi veya kullandı uygulamanın karmaşık ve yenilere uygun olmaması ama bu otomasyon kodu ise istediği ekle kadır ve ya yenile bizim fikirler ise sizin .</p>
-                        <span class="etiket">C+</span>
-                        <span class="etiket">html</span>
-                        <span class="etiket"> CSS</span>
-                        <p class="inceleme"><strong>İnceleme:</strong> rahat ve hızlı bir sayfa için gecikemsiz sayfa</p>
-                    </td>
-                    <td class="kart">
-                        <div class="proje-gorsel">02</div>
-                        <h3>Elbise giyim ve stok</h3>
-                        <p>bir çok elbise yeni modalar ve ya sizin kendi modanızı oluşturun bir çok elbiseler tişört modelleri pantalon modelleri  kazak türlerimiz kaban mont sıfır kollu içlik şort eşofman iç giyim ve diğer markalırın popüler ve moda olan eşyalar hepsi bizde ister mağzada isterseniz web sitemizde istersende e-ticaret uygulamalardan bizi tercih ve alışveriş yapabilirsiniz.</p>
-                        <span class="etiket">Figma</span>
-                        <span class="etiket">C+</span>
-                        <span class="etiket">html</span>
-                        <span class="etiket">Css</span>
-                        <p class="inceleme"><strong>İnceleme:</strong> en hızlı giyim ve moda rahtlığı .</p>
-                    </td> 
-                    <td class="kart">
-                        <div class="proje-gorsel">03</div>
-                        <h3>Akış Paneli</h3>
-                        <p>bir çok alanda gittiğimiz yerleri arabınızla giderseniz peki güvenle nereyemi bırakacan mahhale aralarımı cadde mi yoksa yolun ortasınamı bunlara hiç gerek yok siz istediğiniz yerlerde 7/24 açık ve ya kapalı otoparkla sizin aracın güvenliğinize sahip çıkarız siz gitdiğiniz yerde mutlu ve endişelenmeden yapın aracınız bizde güvenle durumları.</p>
-                        <span class="etiket">html</span>
-                        <span class="etiket">C+</span>
-                        <span class="etiket">CSS</span>
-                        <p class="inceleme"><strong>İnceleme:</strong> güvenmek sizin için rahtlık olsun .</p>
-                    </td>
-                </tr>
-            </table>
-        </div>
-
-        <hr class="ayirici">
-
-        <div id="diller" class="bolum">
-            <span class="bolum-no">— 03 / DİLLER</span>
-            <h2>Kullandığım Diller</h2>
-
-            <table class="iki-sutun-tablo">
-                <tr>
-                    <td class="kart vurgu-kart">
-                        <span class="etiket">En Çok Kullandığım Dil</span>
-                        <h3 class="buyuk-dil">Html </h3>
-                        <p>en hızlısobuç ev güvenilir dil.</p>
-                    </td>
-                    <td class="kart">
-                        <p><strong>Yazılım ve İşaretleme</strong></p>
-                        <span class="etiket">C+</span>
-                        <span class="etiket">HTML</span>
-                        <span class="etiket">CSS</span>
-                        <br><br>
-                        <p><strong>İletişim</strong></p>
-                        <span class="etiket">Türkçe</span>
-                        <span class="etiket">İngilizce</span>
-                    </td>
-                </tr>
-            </table>
-        </div>
-
-        <hr class="ayirici">
-
-        <div id="iletisim" class="bolum">
-            <span class="bolum-no">— 04 / İLETİŞİM</span>
-            <h2>Bana Ulaşın</h2>
-
-            <div class="kart">
-                <table class="iki-sutun-tablo">
-                    <tr>
-                        <td class="iletisim-sol">
-                            <h3>Bir fikrin mi var?</h3>
-                            <p>Bir proje fikrini, iş birliği teklifini ya da merak ettiğin bir konuyu benimle paylaşabilirsin.</p>
-                        </td>
-                        <td class="iletisim-sag">
-                            <form action="#" method="post">
-                                <label>Ad Soyad</label><br>
-                                <input type="text" name="adsoyad" placeholder="Adın ve soyadın"><br><br>
-
-                                <label>E-posta</label><br>
-                                <input type="email" name="eposta" placeholder="ornek@eposta.com"><br><br>
-
-                                <label>Konu</label><br>
-                                <input type="text" name="konu" placeholder="Ne hakkında yazıyorsun?"><br><br>
-
-                                <label>Mesaj</label><br>
-                                <textarea name="mesaj" rows="4" placeholder="Mesajını buraya yaz..."></textarea><br><br>
-
-                                <input type="submit" value="Mesajı Gönder" class="gonder-btn">
-                            </form>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
-
-    </div>
-</body>
-</html>
+        <main>
+            <!-- Giriş + Sağ Radar/Hedef Grafiği -->
