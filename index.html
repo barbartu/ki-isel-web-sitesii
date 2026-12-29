@@ -4,620 +4,350 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Batuhan Uçar - Kişisel Portföy</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: #0b0b0b;
-            color: #b3b3b3;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            overflow-x: hidden;
-        }
-
-        @keyframes radarDonus {
-            from {
-                transform: rotate(0deg);
-            }
-            to {
-                transform: rotate(360deg);
-            }
-        }
-
-        @keyframes kartYuksel {
-            0%, 100% {
-                transform: translateY(0px);
-            }
-            50% {
-                transform: translateY(-4px);
-            }
-        }
-
-        @keyframes cizgiAkis {
-            0% {
-                background-position: 0% 50%;
-            }
-            100% {
-                background-position: 200% 50%;
-            }
-        }
-
-        #ana-kapsayici {
-            max-width: 960px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .ust-bar {
-            padding-bottom: 30px;
-            font-size: 11px;
-            letter-spacing: 1px;
-        }
-
-        .sag-etiket {
-            float: right;
-        }
-
-        .giris-bolumu {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-            padding-top: 20px;
-            padding-bottom: 40px;
-        }
-
-        .giris-sol {
-            flex: 1;
-        }
-
-        .giris-sag {
-            flex: 0 0 230px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .radar-kutu {
-            width: 220px;
-            height: 220px;
-            border-radius: 14px;
-            background: radial-gradient(circle at center, rgba(255, 75, 75, 0.14), rgba(18, 18, 18, 0.9) 72%);
-            border: 1px solid #2b1717;
-            padding: 8px;
-        }
-
-        .radar-svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        .radar-ibresi {
-            transform-origin: 120px 120px;
-            animation: radarDonus 6s linear infinite;
-        }
-
-        h1 {
-            color: #ff4b4b;
-            font-size: 46px;
-            margin-bottom: 15px;
-            animation: kartYuksel 4s ease-in-out infinite;
-        }
-
-        .aciklama {
-            max-width: 480px;
-            line-height: 1.6;
-            margin-bottom: 35px;
-        }
-
-        .kucuk-baslik {
-            font-size: 11px;
-            margin-bottom: 10px;
-        }
-
-        .hizli-menu {
-            list-style-type: none;
-        }
-
-        .hizli-menu li {
-            display: inline-block;
-            width: 115px;
-            margin-right: 8px;
-            margin-bottom: 8px;
-        }
-
-        .hizli-menu a {
-            display: block;
-            background-color: #141414;
-            border: 1px solid #262626;
-            border-radius: 6px;
-            padding: 12px;
-            color: #888888;
-            text-decoration: none;
-            font-size: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .hizli-menu a strong {
-            color: #ff4b4b;
-            font-size: 13px;
-            transition: color 0.3s ease;
-        }
-
-        .hizli-menu a:hover {
-            border-color: #ff4b4b;
-            color: #ffffff;
-            transform: translateY(-3px);
-        }
-
-        .hizli-menu a:hover strong {
-            color: #ffffff;
-        }
-
-        .ayirici {
-            border: 0;
-            border-top: 1px solid #1f1f1f;
-            margin: 30px 0;
-        }
-
-        .bolum-no {
-            color: #ff4b4b;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        h2 {
-            color: #ff4b4b;
-            font-size: 26px;
-            margin-top: 5px;
-            margin-bottom: 20px;
-        }
-
-        .uc-sutun-tablo, .iki-sutun-tablo {
-            width: 100%;
-            border-spacing: 15px;
-        }
-
-        .kart {
-            background-color: #141414;
-            border: 1px solid #262626;
-            border-radius: 8px;
-            padding: 20px;
-            vertical-align: top;
-            width: 33%;
-            transition: all 0.3s ease;
-        }
-
-        .kart:hover,
-        .kart:hover h3,
-        .kart:hover p,
-        .kart:hover span,
-        .kart:hover strong {
-            color: #ffffff;
-            transition: color 0.3s ease;
-        }
-
-        .kart:hover {
-            border-color: #ff4b4b;
-            transform: translateY(-3px);
-        }
-
-        .kart h3 {
-            color: #ff4b4b;
-            font-size: 18px;
-            margin-bottom: 10px;
-            transition: color 0.3s ease;
-        }
-
-        .kart p {
-            line-height: 1.5;
-            margin-bottom: 12px;
-            transition: color 0.3s ease;
-        }
-
-        .ic-kutu {
-            background-color: #1a1a1a;
-            border: 1px solid #2e2e2e;
-            border-radius: 5px;
-            padding: 10px;
-            margin-bottom: 8px;
-            font-size: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .ic-kutu:hover,
-        .ic-kutu:hover strong,
-        .ic-kutu:hover span {
-            color: #ffffff;
-            border-color: #ff4b4b;
-        }
-
-        .ic-kutu strong {
-            color: #ff4b4b;
-            transition: color 0.3s ease;
-        }
-
-        .etiket {
-            display: inline-block;
-            background-color: #1f1f1f;
-            border: 1px solid #333333;
-            color: #d4d4d4;
-            padding: 4px 8px;
-            margin: 3px 2px;
-            border-radius: 4px;
-            font-size: 11px;
-            transition: all 0.3s ease;
-        }
-
-        .etiket:hover {
-            color: #ffffff;
-            border-color: #ff4b4b;
-        }
-
-        .proje-gorsel {
-            position: relative;
-            background: linear-gradient(135deg, #241212, #141414);
-            border: 1px solid #3d1c1c;
-            height: 90px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #ff4b4b;
-            border-radius: 6px;
-            margin-bottom: 15px;
-            overflow: hidden;
-            transition: all 0.3s ease;
-        }
-
-        .proje-svg {
-            width: 110px;
-            height: 46px;
-        }
-
-        .proje-no {
-            position: absolute;
-            right: 10px;
-            bottom: 6px;
-            font-size: 11px;
-            font-weight: bold;
-            color: #ff7b7b;
-        }
-
-        .proje-gorsel:hover {
-            color: #ffffff;
-            border-color: #ff4b4b;
-        }
-
-        .inceleme {
-            font-size: 12px;
-            margin-top: 10px;
-            border-top: 1px solid #262626;
-            padding-top: 10px;
-            transition: color 0.3s ease;
-        }
-
-        .inceleme strong {
-            color: #ff4b4b;
-            transition: color 0.3s ease;
-        }
-
-        .vurgu-kart {
-            border-color: #5c2323;
-            width: 40%;
-        }
-
-        .buyuk-dil {
-            font-size: 28px !important;
-            margin-top: 10px;
-        }
-
-        .animasyon-cizgi {
-            height: 3px;
-            width: 100%;
-            margin-top: 14px;
-            border-radius: 2px;
-            background: linear-gradient(90deg, #ff4b4b, #3a1515, #ff4b4b);
-            background-size: 200% 100%;
-            animation: cizgiAkis 2.5s linear infinite;
-        }
-
-        .iletisim-sol {
-            width: 35%;
-            vertical-align: top;
-            padding-right: 20px;
-        }
-
-        .iletisim-ikon {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            border-radius: 8px;
-            background-color: #1d1111;
-            border: 1px solid #3d1c1c;
-            margin-bottom: 12px;
-        }
-
-        .iletisim-sag {
-            width: 65%;
-        }
-
-        form label {
-            color: #ffffff;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        form input[type="text"],
-        form input[type="email"],
-        form textarea {
-            width: 95%;
-            background-color: #0f0f0f;
-            border: 1px solid #2b2b2b;
-            border-radius: 5px;
-            padding: 10px;
-            color: #ffffff;
-            margin-top: 5px;
-            font-family: Arial, sans-serif;
-            transition: all 0.3s ease;
-        }
-
-        form input[type="text"]:hover,
-        form input[type="email"]:hover,
-        form textarea:hover,
-        form input[type="text"]:focus,
-        form input[type="email"]:focus,
-        form textarea:focus {
-            border-color: #ff4b4b;
-            outline: none;
-        }
-
-        .gonder-btn {
-            background-color: #ff4b4b;
-            color: #ffffff;
-            border: none;
-            padding: 10px 20px;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            float: right;
-            transition: all 0.3s ease;
-        }
-
-        .gonder-btn:hover {
-            background-color: #d93838;
-            color: #ffffff;
-            transform: translateY(-2px);
-        }
-    </style>
+    <link rel="stylesheet" href="1sayfa.css">
 </head>
 <body>
 
     <div id="ana-kapsayici">
 
-        <div class="ust-bar">
-            <span class="sol-etiket">KİŞİSEL PORTFÖY</span>
+        <!-- Üst Bar -->
+        <header class="ust-bar">
+            <span class="sol-etiket"><span class="mini-ikon"></span> KİŞİSEL PORTFÖY</span>
             <span class="sag-etiket">TASARIM / GELİŞTİRME</span>
-        </div>
+        </header>
 
-        <div class="giris-bolumu">
-            <div class="giris-sol">
-                <h1>Merhabalar ben <br> Batuhan Uçar</h1>
-                <p class="aciklama">Sayfama hoş geldiniz. Bu sayfada size kusursuz bir hizmet sunmak için hazırım; fikirleriniz olabilir ama kodlama bilmiyorsanız sorun değil, sizin yerinize ben yazarım.</p>
-                
-                <p class="kucuk-baslik">HIZLI ERİŞİM</p>
-                <ul class="hizli-menu">
-                    <li><a href="#hakkimda">01 <br> <strong>Hakkımda</strong></a></li>
-                    <li><a href="#hakkimda">02 <br> <strong>Eğitimler</strong></a></li>
-                    <li><a href="#hakkimda">03 <br> <strong>Yetenekler</strong></a></li>
-                    <li><a href="#projeler">04 <br> <strong>Projeler</strong></a></li>
-                    <li><a href="#diller">05 <br> <strong>Diller</strong></a></li>
-                    <li><a href="#iletisim">06 <br> <strong>İletişim</strong></a></li>
-                </ul>
-            </div>
+        <main>
+            <!-- Giriş + Sağ Radar/Hedef Grafiği -->
+            <section class="giris-bolumu">
+                <div class="giris-ust">
+                    <div class="giris-metin">
+                        <h1>Merhabalar ben <br> Batuhan Uçar</h1>
+                        <p class="aciklama">
+                            Portföyüme hoş geldin! Burada üzerinde çalıştığım projeleri ve web tasarımıyla geliştirmeye yaklaşımımı bulabilirsin.
+                        </p>
+                    </div>
 
-            <div class="giris-sag">
-                <div class="radar-kutu" aria-hidden="true">
-                    <svg viewBox="0 0 240 240" class="radar-svg">
-                        <rect x="10" y="10" width="220" height="220" rx="14" fill="none" stroke="#2a1515" stroke-width="1.5"/>
-                        <circle cx="120" cy="120" r="82" fill="none" stroke="#3a1c1c" stroke-width="1.5" stroke-dasharray="5 5"/>
-                        <circle cx="120" cy="120" r="52" fill="none" stroke="#522323" stroke-width="1.5"/>
-                        <circle cx="120" cy="120" r="20" fill="none" stroke="#ff4b4b" stroke-width="1.5" opacity="0.7"/>
-                        <line x1="120" y1="22" x2="120" y2="218" stroke="#3a1c1c" stroke-width="1"/>
-                        <line x1="22" y1="120" x2="218" y2="120" stroke="#3a1c1c" stroke-width="1"/>
-                        <g class="radar-ibresi">
-                            <line x1="120" y1="120" x2="185" y2="55" stroke="#ff4b4b" stroke-width="2.5"/>
-                            <circle cx="120" cy="120" r="4" fill="#ff4b4b"/>
-                        </g>
-                    </svg>
+                    <div class="radar-kutu" aria-hidden="true">
+                        <svg viewBox="0 0 260 260" class="radar-svg">
+                            <!-- Köşe nişangah çizgileri -->
+                            <path d="M 18 36 L 18 18 L 36 18" class="nisan-kose" />
+                            <path d="M 224 18 L 242 18 L 242 36" class="nisan-kose" />
+                            <path d="M 18 224 L 18 242 L 36 242" class="nisan-kose" />
+                            <path d="M 224 242 L 242 242 L 242 224" class="nisan-kose" />
+
+                            <!-- Dış ve iç halkalar -->
+                            <circle cx="130" cy="130" r="102" class="radar-halka" />
+                            <circle cx="130" cy="130" r="76" class="radar-halka" />
+                            <circle cx="130" cy="130" r="50" class="radar-halka-koyu" />
+                            <circle cx="130" cy="130" r="24" class="radar-halka-koyu" />
+
+                            <!-- Yatay / Dikey eksenler -->
+                            <line x1="20" y1="130" x2="240" y2="130" class="radar-eksen" />
+                            <line x1="130" y1="20" x2="130" y2="240" class="radar-eksen" />
+
+                            <!-- Merkez kırmızı artı -->
+                            <line x1="122" y1="130" x2="138" y2="130" class="radar-arti" />
+                            <line x1="130" y1="122" x2="130" y2="138" class="radar-arti" />
+                            <circle cx="130" cy="130" r="4" class="radar-nokta" />
+                        </svg>
+                    </div>
                 </div>
-            </div>
-        </div>
 
-        <hr class="ayirici">
+                <p class="kucuk-baslik">HIZLI ERİŞİM</p>
+                <nav aria-label="Hızlı erişim menüsü">
+                    <ul class="hizli-menu">
+                        <li>
+                            <a href="#hakkimda">
+                                <span class="menu-ust"><span>01</span><span>↘</span></span>
+                                <strong>Hakkımda</strong>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#egitimler">
+                                <span class="menu-ust"><span>02</span><span>↘</span></span>
+                                <strong>Eğitimler</strong>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#yetenekler">
+                                <span class="menu-ust"><span>03</span><span>↘</span></span>
+                                <strong>Yetenekler</strong>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#projeler">
+                                <span class="menu-ust"><span>04</span><span>↘</span></span>
+                                <strong>Projeler</strong>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#diller">
+                                <span class="menu-ust"><span>05</span><span>↘</span></span>
+                                <strong>Diller</strong>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#iletisim">
+                                <span class="menu-ust"><span>06</span><span>↘</span></span>
+                                <strong>İletişim</strong>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </section>
 
-        <div id="hakkimda" class="bolum">
-            <span class="bolum-no">— 01 / PROFİL</span>
-            <h2>Hakkımda & Eğitimler & Yetenekler</h2>
+            <hr class="ayirici">
 
-            <table class="uc-sutun-tablo">
-                <tr>
-                    <td class="kart">
+            <!-- 01 / PROFİL -->
+            <section id="hakkimda" class="bolum">
+                <div class="bolum-baslik-satiri">
+                    <div>
+                        <span class="bolum-no">— 01 / PROFİL</span>
+                        <h2>Hakkımda & Eğitimler & Yetenekler</h2>
+                    </div>
+                </div>
+
+                <div class="grid-uc">
+                    <article class="kart">
                         <h3>Hakkımda</h3>
-                        <p>Merhabalar, ben Batuhan Uçar. Web tasarım ile geliştirmenin kesişiminde, kullanımı kolay ve detayları özenle düşünülmüş web arayüzleri üretmeye odaklanıyorum.</p>
-                    </td>
-                    <td class="kart">
+                        <p>
+                            Ben Batuhan Uçar. Tasarım ile geliştirmenin kesişiminde, kullanımı kolay ve detayları özenle düşünülmüş web arayüzleri üretmeye odaklanıyorum.
+                        </p>
+                    </article>
+
+                    <article id="egitimler" class="kart">
                         <h3>Eğitimler</h3>
                         <p class="alt-yazi">İlgili gelişim alanları</p>
                         <div class="ic-kutu">
-                            <strong>Web Geliştirme</strong><br>
-                            <span>Programlama temelleri</span><br>
-                            <span>HTML/CSS temelleri</span>
+                            <strong>Web Geliştirme</strong>
+                            <span>Program ve yazılım bilgisi</span>
                         </div>
                         <div class="ic-kutu">
-                            <strong>Arayüz Tasarımı</strong><br>
-                            <span>Kullanıcı deneyimi odaklı</span><br>
-                            <span>Temel HTML/CSS kullanıcı odaklı</span>
+                            <strong>Arayüz Tasarımı</strong>
+                            <span>Kuram ve program bilgisi</span>
                         </div>
-                    </td>
-                    <td class="kart">
+                    </article>
+
+                    <article id="yetenekler" class="kart">
                         <h3>Yetenekler</h3>
                         <p class="alt-yazi">Tasarım ve ön yüz geliştirme</p>
-                        <span class="etiket">Figma</span>
-                        <span class="etiket">UI Tasarımı</span>
-                        <span class="etiket">Prototipleme</span>
-                        <span class="etiket">React</span>
-                        <span class="etiket">C++</span>
-                        <span class="etiket">Duyarlı Tasarım</span>
-                        <span class="etiket">HTML</span>
-                        <span class="etiket">CSS</span>
-                        <span class="etiket">Python</span>
-                    </td>
-                </tr>
-            </table>
-        </div>
+                        <div class="etiket-grup">
+                            <span class="etiket">Figma</span>
+                            <span class="etiket">UI Tasarımı</span>
+                            <span class="etiket">Prototipleme</span>
+                            <span class="etiket">React</span>
+                            <span class="etiket">TypeScript</span>
+                            <span class="etiket">Duyarlı Tasarım</span>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-        <hr class="ayirici">
+            <hr class="ayirici">
 
-        <div id="projeler" class="bolum">
-            <span class="bolum-no">— 02 / ÇALIŞMALAR</span>
-            <h2>Projelerim</h2>
+            <!-- 02 / ÇALIŞMALAR -->
+            <section id="projeler" class="bolum">
+                <div class="bolum-baslik-satiri">
+                    <div>
+                        <span class="bolum-no">— 02 / ÇALIŞMALAR</span>
+                        <h2>Projelerim</h2>
+                    </div>
+                    <span class="sag-etiket">ÖRNEK PROJELER</span>
+                </div>
 
-            <table class="uc-sutun-tablo">
-                <tr>
-                    <td class="kart">
+                <div class="grid-uc">
+                    <!-- Proje 01 -->
+                    <article class="kart proje-karti">
                         <div class="proje-gorsel">
-                            <svg viewBox="0 0 120 50" class="proje-svg" aria-hidden="true">
-                                <ellipse cx="60" cy="25" rx="44" ry="14" fill="none" stroke="#ff4b4b" stroke-width="1.5"/>
-                                <ellipse cx="60" cy="25" rx="28" ry="20" fill="none" stroke="#ff7b7b" stroke-width="1.2" transform="rotate(-18 60 25)"/>
-                                <circle cx="60" cy="25" r="4" fill="#ff4b4b"/>
+                            <svg viewBox="0 0 280 120" class="proje-svg" aria-hidden="true">
+                                <ellipse cx="140" cy="60" rx="88" ry="26" transform="rotate(-18 140 60)" class="svg-cizgi" />
+                                <ellipse cx="140" cy="60" rx="64" ry="18" transform="rotate(-18 140 60)" class="svg-cizgi" />
+                                <ellipse cx="140" cy="60" rx="38" ry="11" transform="rotate(-18 140 60)" class="svg-cizgi-kirmizi" />
+                                <circle cx="140" cy="60" r="5" class="svg-nokta" />
                             </svg>
+                        </div>
+                        <div class="proje-ust">
+                            <h3>Orbit Studio</h3>
                             <span class="proje-no">01</span>
                         </div>
-                        <h3>Spor Salonu</h3>
-                        <p>Birçok spor salonunun sorunu olan sistem gecikmesi veya karmaşık arayüzlere karşı hızlı, sade ve ihtiyaca göre güncellenebilir otomasyon yapısı.</p>
-                        <span class="etiket">C++</span>
-                        <span class="etiket">HTML</span>
-                        <span class="etiket">CSS</span>
-                        <p class="inceleme"><strong>İnceleme:</strong> Rahat ve hızlı kullanım için gecikmesiz sayfa</p>
-                    </td>
-                    <td class="kart">
+                        <p>
+                            Yaratıcı bir stüdyo için koyu temalı vitrin.
+                        </p>
+                        <div class="etiket-grup">
+                            <span class="etiket">Next.js</span>
+                            <span class="etiket">TypeScript</span>
+                            <span class="etiket">Tailwind CSS</span>
+                        </div>
+                        <div class="inceleme">
+                            <span class="inceleme-etiket">İnceleme</span>
+                            <p>Editoryal tipografi ve tek sayfa proje vitrini.</p>
+                        </div>
+                    </article>
+
+                    <!-- Proje 02 -->
+                    <article class="kart proje-karti">
                         <div class="proje-gorsel">
-                            <svg viewBox="0 0 120 50" class="proje-svg" aria-hidden="true">
-                                <rect x="28" y="8" width="64" height="34" rx="4" fill="none" stroke="#ff4b4b" stroke-width="1.5"/>
-                                <line x1="28" y1="18" x2="92" y2="18" stroke="#ff4b4b" stroke-width="1.2"/>
-                                <rect x="36" y="24" width="20" height="12" rx="2" fill="none" stroke="#ff7b7b" stroke-width="1.2"/>
-                                <line x1="64" y1="26" x2="84" y2="26" stroke="#ff4b4b" stroke-width="1.5"/>
-                                <line x1="64" y1="33" x2="78" y2="33" stroke="#ff7b7b" stroke-width="1.2"/>
+                            <svg viewBox="0 0 280 120" class="proje-svg" aria-hidden="true">
+                                <rect x="85" y="20" width="110" height="80" rx="6" class="svg-cizgi" />
+                                <rect x="97" y="32" width="52" height="10" rx="2" class="svg-cizgi-kirmizi" />
+                                <rect x="155" y="32" width="28" height="10" rx="2" class="svg-cizgi" />
+                                <rect x="97" y="50" width="86" height="14" rx="2" class="svg-cizgi" />
+                                <rect x="97" y="72" width="44" height="14" rx="2" class="svg-cizgi" />
                             </svg>
+                        </div>
+                        <div class="proje-ust">
+                            <h3>Form Atlas</h3>
                             <span class="proje-no">02</span>
                         </div>
-                        <h3>Elbise Giyim ve Stok</h3>
-                        <p>Yeni sezon modalar, farklı giyim kategorileri ve stok/mağaza/e-ticaret akışlarını tek noktada buluşturan modern arayüz çalışması.</p>
-                        <span class="etiket">Figma</span>
-                        <span class="etiket">C++</span>
-                        <span class="etiket">HTML</span>
-                        <span class="etiket">CSS</span>
-                        <p class="inceleme"><strong>İnceleme:</strong> En hızlı giyim ve stok takip rahatlığı</p>
-                    </td> 
-                    <td class="kart">
+                        <p>
+                            Yeniden kullanılabilir form bileşenleri koleksiyonu.
+                        </p>
+                        <div class="etiket-grup">
+                            <span class="etiket">Figma</span>
+                            <span class="etiket">Prototipleme</span>
+                        </div>
+                        <div class="inceleme">
+                            <span class="inceleme-etiket">İnceleme</span>
+                            <p>Alan durumları, hata mesajları ve tasarım etiketleri.</p>
+                        </div>
+                    </article>
+
+                    <!-- Proje 03 -->
+                    <article class="kart proje-karti">
                         <div class="proje-gorsel">
-                            <svg viewBox="0 0 120 50" class="proje-svg" aria-hidden="true">
-                                <rect x="26" y="8" width="68" height="34" rx="4" fill="none" stroke="#ff4b4b" stroke-width="1.5"/>
-                                <polyline points="34,34 50,22 66,28 84,15" fill="none" stroke="#ff4b4b" stroke-width="2"/>
-                                <circle cx="84" cy="15" r="3" fill="#ff7b7b"/>
+                            <svg viewBox="0 0 280 120" class="proje-svg" aria-hidden="true">
+                                <rect x="75" y="22" width="130" height="76" rx="6" class="svg-cizgi" />
+                                <polyline points="92,78 120,54 146,66 184,38" fill="none" class="svg-cizgi-kirmizi" />
+                                <circle cx="120" cy="54" r="3" class="svg-nokta" />
+                                <circle cx="184" cy="38" r="3" class="svg-nokta" />
                             </svg>
+                        </div>
+                        <div class="proje-ust">
+                            <h3>Akış Paneli</h3>
                             <span class="proje-no">03</span>
                         </div>
-                        <h3>Akış Paneli</h3>
-                        <p>7/24 açık veya kapalı otopark ve araç güvenliği akışlarını düzenli ve anlaşılır şekilde takip etmeye yönelik panel tasarımı.</p>
-                        <span class="etiket">HTML</span>
-                        <span class="etiket">C++</span>
-                        <span class="etiket">CSS</span>
-                        <p class="inceleme"><strong>İnceleme:</strong> Güvenli takip ve net durum görünümü</p>
-                    </td>
-                </tr>
-            </table>
-        </div>
+                        <p>
+                            Görevleri ve ekip iş akışını gösteren yönetim paneli.
+                        </p>
+                        <div class="etiket-grup">
+                            <span class="etiket">React</span>
+                            <span class="etiket">TypeScript</span>
+                            <span class="etiket">CSS</span>
+                        </div>
+                        <div class="inceleme">
+                            <span class="inceleme-etiket">İnceleme</span>
+                            <p>Özet kartları ve taranabilir görev listeleri.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-        <hr class="ayirici">
+            <hr class="ayirici">
 
-        <div id="diller" class="bolum">
-            <span class="bolum-no">— 03 / DİLLER</span>
-            <h2>Kullandığım Diller</h2>
+            <!-- 03 / DİLLER -->
+            <section id="diller" class="bolum">
+                <div class="bolum-baslik-satiri">
+                    <div>
+                        <span class="bolum-no">— 03 / DİLLER</span>
+                        <h2>Kullandığım Diller</h2>
+                    </div>
+                    <span class="sag-etiket">ÖRNEK DİL SETİ</span>
+                </div>
 
-            <table class="iki-sutun-tablo">
-                <tr>
-                    <td class="kart vurgu-kart">
-                        <span class="etiket">En Çok Kullandığım Dil</span>
-                        <h3 class="buyuk-dil">HTML</h3>
-                        <p>Hızlı sonuç veren ve temel web yapısını sağlam kuran dil.</p>
-                        <div class="animasyon-cizgi" aria-hidden="true"></div>
-                    </td>
-                    <td class="kart">
-                        <p><strong>Yazılım ve İşaretleme</strong></p>
-                        <span class="etiket">C++</span>
-                        <span class="etiket">HTML</span>
-                        <span class="etiket">CSS</span>
-                        <br><br>
-                        <p><strong>İletişim</strong></p>
-                        <span class="etiket">Türkçe</span>
-                        <span class="etiket">İngilizce</span>
-                    </td>
-                </tr>
-            </table>
-        </div>
+                <div class="grid-iki">
+                    <article class="kart vurgu-kart">
+                        <div class="dil-ust">
+                            <span class="vurgu-rozet">En Çok Kullandığım Dil</span>
+                            <span class="dil-kisaltma">TS</span>
+                        </div>
+                        <h3 class="buyuk-dil">TypeScript</h3>
+                        <p>Tip güvenli web arayüzleri için.</p>
+                        <div class="kesikli-cizgi"></div>
+                    </article>
 
-        <hr class="ayirici">
-
-        <div id="iletisim" class="bolum">
-            <span class="bolum-no">— 04 / İLETİŞİM</span>
-            <h2>Bana Ulaşın</h2>
-
-            <div class="kart">
-                <table class="iki-sutun-tablo">
-                    <tr>
-                        <td class="iletisim-sol">
-                            <div class="iletisim-ikon" aria-hidden="true">
-                                <svg viewBox="0 0 36 36" width="28" height="28">
-                                    <rect x="4" y="8" width="28" height="20" rx="3" fill="none" stroke="#ff4b4b" stroke-width="2"/>
-                                    <polyline points="5,9 18,19 31,9" fill="none" stroke="#ff4b4b" stroke-width="2"/>
-                                </svg>
+                    <article class="kart">
+                        <div class="dil-satir">
+                            <p class="dil-baslik">Yazılım ve İşaretleme</p>
+                            <div class="etiket-grup">
+                                <span class="etiket">JavaScript</span>
+                                <span class="etiket">HTML</span>
+                                <span class="etiket">CSS</span>
                             </div>
-                            <h3>Bir fikrin mi var?</h3>
-                            <p>Bir proje fikrini, iş birliği teklifini ya da merak ettiğin bir konuyu benimle paylaşabilirsin.</p>
-                        </td>
-                        <td class="iletisim-sag">
-                            <form action="#" method="post">
-                                <label>Ad Soyad</label><br>
-                                <input type="text" name="adsoyad" placeholder="Adın ve soyadın"><br><br>
+                        </div>
 
-                                <label>E-posta</label><br>
-                                <input type="email" name="eposta" placeholder="ornek@eposta.com"><br><br>
+                        <div class="dil-satir">
+                            <p class="dil-baslik">İletişim</p>
+                            <div class="etiket-grup">
+                                <span class="etiket">Türkçe</span>
+                                <span class="etiket">İngilizce</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
 
-                                <label>Konu</label><br>
-                                <input type="text" name="konu" placeholder="Ne hakkında yazıyorsun?"><br><br>
+            <hr class="ayirici">
 
-                                <label>Mesaj</label><br>
-                                <textarea name="mesaj" rows="4" placeholder="Mesajını buraya yaz..."></textarea><br><br>
+            <!-- 04 / İLETİŞİM -->
+            <section id="iletisim" class="bolum">
+                <div class="bolum-baslik-satiri">
+                    <div>
+                        <span class="bolum-no">— 04 / İLETİŞİM</span>
+                        <h2>Bana Ulaşın</h2>
+                    </div>
+                </div>
 
-                                <input type="submit" value="Mesajı Gönder" class="gonder-btn">
-                            </form>
-                        </td>
-                    </tr>
-                </table>
-            </div>
-        </div>
+                <div class="kart iletisim-karti">
+                    <div class="iletisim-sol">
+                        <div class="iletisim-ikon-kutu" aria-hidden="true">✉</div>
+                        <h3>Bir fikrin mi var?</h3>
+                        <p>
+                            Bir proje fikrini, iş birliği teklifini ya da merak ettiğin bir konuyu benimle paylaşabilirsin.
+                        </p>
+                    </div>
+
+                    <div class="iletisim-sag">
+                        <form id="iletisimFormu" novalidate>
+                            <div class="form-ikili">
+                                <div class="form-grup">
+                                    <label for="adsoyad">Ad Soyad</label>
+                                    <input type="text" id="adsoyad" name="adsoyad" placeholder="Adın ve soyadın">
+                                </div>
+
+                                <div class="form-grup">
+                                    <label for="eposta">E-posta</label>
+                                    <input type="email" id="eposta" name="eposta" placeholder="ornek@eposta.com">
+                                </div>
+                            </div>
+
+                            <div class="form-grup">
+                                <label for="konu">Konu</label>
+                                <input type="text" id="konu" name="konu" placeholder="Ne hakkında yazıyorsun?">
+                            </div>
+
+                            <div class="form-grup">
+                                <label for="mesaj">Mesaj</label>
+                                <textarea id="mesaj" name="mesaj" rows="4" placeholder="Mesajını buraya yaz..."></textarea>
+                            </div>
+
+                            <p id="formMesaji" class="form-bildirim" aria-live="polite"></p>
+
+                            <div class="form-alt">
+                                <button type="submit" class="gonder-btn">Mesaj Gönder <span>↗</span></button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="alt-bilgi">
+            <p>© 2026 Batuhan Uçar</p>
+        </footer>
 
     </div>
+
+    <button id="yukariCik" title="Yukarı Çık" aria-label="Yukarı Çık">↑</button>
+    <script src="script.js"></script>
 </body>
 </html>
