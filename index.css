@@ -23,7 +23,6 @@ body {
     padding: 24px 20px 40px;
 }
 
-/* Üst Bar */
 .ust-bar {
     display: flex;
     justify-content: space-between;
@@ -64,7 +63,6 @@ body {
     color: #7c7c7c;
 }
 
-/* Giriş Bölümü + Sağ Radar */
 .giris-bolumu {
     padding: 12px 0 36px;
 }
@@ -140,7 +138,6 @@ h1 {
     fill: #ff4b4b;
 }
 
-/* Hızlı Erişim */
 .kucuk-baslik {
     font-size: 10px;
     letter-spacing: 1.2px;
@@ -194,7 +191,6 @@ h1 {
     color: #ffffff;
 }
 
-/* Ayırıcı ve Bölüm Başlıkları */
 .ayirici {
     border: 0;
     border-top: 1px solid #1b1b1b;
@@ -223,7 +219,6 @@ h2 {
     margin-top: 4px;
 }
 
-/* Grid ve Kartlar */
 .grid-uc {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -266,7 +261,6 @@ h2 {
     margin-bottom: 12px;
 }
 
-/* İç Kutular (Eğitimler) */
 .ic-kutu {
     background-color: #151515;
     border: 1px solid #222222;
@@ -288,7 +282,6 @@ h2 {
     font-size: 11px;
 }
 
-/* Etiketler */
 .etiket-grup {
     display: flex;
     flex-wrap: wrap;
@@ -304,7 +297,6 @@ h2 {
     font-size: 11px;
 }
 
-/* Projelerim Kartları */
 .proje-karti {
     display: flex;
     flex-direction: column;
@@ -359,9 +351,8 @@ h2 {
 }
 
 .inceleme {
-    margin-top: auto;
-    padding-top: 10px;
     margin-top: 14px;
+    padding-top: 10px;
     border-top: 1px solid #1e1e1e;
 }
 
@@ -379,7 +370,6 @@ h2 {
     color: #7c7c7c;
 }
 
-/* Kullandığım Diller */
 .vurgu-kart {
     border-color: #4a1c1c;
     background: linear-gradient(180deg, #191010 0%, #111111 100%);
@@ -434,7 +424,6 @@ h2 {
     margin-bottom: 8px !important;
 }
 
-/* İletişim Bölümü */
 .iletisim-karti {
     display: grid;
     grid-template-columns: 1fr 1.65fr;
@@ -536,7 +525,6 @@ form textarea:focus {
     background-color: #e03a3a;
 }
 
-/* Alt Bilgi ve Yukarı Çık */
 .alt-bilgi {
     text-align: center;
     padding-top: 28px;
@@ -564,7 +552,6 @@ form textarea:focus {
     color: #ffffff;
 }
 
-/* Responsive */
 @media (max-width: 900px) {
     .hizli-menu {
         grid-template-columns: repeat(3, 1fr);
