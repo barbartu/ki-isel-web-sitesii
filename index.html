@@ -2,1217 +2,178 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Batuhan Uçar - Kişisel Portföy</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: #090909;
-            color: #9e9e9e;
-            font-family: Arial, sans-serif;
-            font-size: 14px;
-            line-height: 1.5;
-            overflow-x: hidden;
-        }
-
-        @keyframes radarSpin {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        @keyframes radarPulse {
-            0%, 100% { opacity: 0.35; transform: scale(0.96); }
-            50% { opacity: 0.85; transform: scale(1.03); }
-        }
-
-        @keyframes dashFlow {
-            to { stroke-dashoffset: -40; }
-        }
-
-        #page-wrap {
-            max-width: 980px;
-            width: 100%;
-            margin: 0 auto;
-            padding: 28px 24px 70px;
-        }
-
-        /* Üst Bar */
-        .top-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 11px;
-            letter-spacing: 1.5px;
-            color: #7c7c7c;
-            margin-bottom: 34px;
-        }
-
-        .top-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            color: #c9c9c9;
-            font-weight: bold;
-        }
-
-        .top-dot {
-            width: 8px;
-            height: 8px;
-            background-color: #ff4444;
-            border-radius: 2px;
-            display: inline-block;
-        }
-
-        /* Hero / Giriş */
-        .hero-section {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 36px;
-            margin-bottom: 44px;
-        }
-
-        .hero-left {
-            flex: 1;
-            min-width: 0;
-        }
-
-        .hero-title {
-            color: #ff4444;
-            font-size: 48px;
-            line-height: 1.08;
-            font-weight: bold;
-            margin-bottom: 16px;
-            letter-spacing: -0.5px;
-        }
-
-        .hero-desc {
-            max-width: 470px;
-            color: #8f8f8f;
-            font-size: 13.5px;
-            line-height: 1.65;
-            margin-bottom: 28px;
-        }
-
-        .quick-label {
-            font-size: 10.5px;
-            letter-spacing: 1.5px;
-            color: #707070;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-        }
-
-        .quick-grid {
-            display: grid;
-            grid-template-columns: repeat(6, 1fr);
-            gap: 10px;
-        }
-
-        .quick-card {
-            display: block;
-            background-color: #111111;
-            border: 1px solid #222222;
-            border-radius: 6px;
-            padding: 10px 11px;
-            text-decoration: none;
-            transition: border-color 0.25s ease, transform 0.25s ease, background-color 0.25s ease;
-        }
-
-        .quick-card:hover {
-            border-color: #ff4444;
-            background-color: #161111;
-            transform: translateY(-2px);
-        }
-
-        .quick-num {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 10px;
-            color: #6d6d6d;
-            margin-bottom: 6px;
-        }
-
-        .quick-arrow {
-            color: #ff4444;
-            font-size: 10px;
-        }
-
-        .quick-name {
-            display: block;
-            color: #d6d6d6;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        /* Sağ Radar Görseli */
-        .hero-right {
-            flex: 0 0 265px;
-            display: flex;
-            justify-content: center;
-        }
-
-        .radar-frame {
-            width: 265px;
-            height: 265px;
-            background: radial-gradient(circle at center, rgba(255, 68, 68, 0.11), rgba(14, 14, 14, 0.96) 72%);
-            border: 1px solid #241515;
-            border-radius: 10px;
-            padding: 12px;
-            position: relative;
-        }
-
-        .radar-svg {
-            width: 100%;
-            height: 100%;
-        }
-
-        .radar-sweep {
-            transform-origin: 120px 120px;
-            animation: radarSpin 6s linear infinite;
-        }
-
-        .radar-ring-pulse {
-            transform-origin: 120px 120px;
-            animation: radarPulse 3.5s ease-in-out infinite;
-        }
-
-        /* Bölüm Başlıkları ve Ayırıcılar */
-        .section-divider {
-            border: 0;
-            border-top: 1px solid #1b1b1b;
-            margin: 34px 0;
-        }
-
-        .section-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 10.5px;
-            letter-spacing: 1.4px;
-            margin-bottom: 6px;
-        }
-
-        .section-tag {
-            color: #ff4444;
-            font-weight: bold;
-        }
-
-        .section-sub {
-            color: #666666;
-        }
-
-        .section-title {
-            color: #ff4444;
-            font-size: 28px;
-            font-weight: bold;
-            margin-bottom: 20px;
-        }
-
-        /* Kart Yapıları */
-        .three-col {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .two-col {
-            display: grid;
-            grid-template-columns: 1.15fr 1fr;
-            gap: 16px;
-        }
-
-        .card {
-            background-color: #111111;
-            border: 1px solid #222222;
-            border-radius: 8px;
-            padding: 18px;
-            transition: border-color 0.25s ease, transform 0.25s ease;
-        }
-
-        .card:hover {
-            border-color: #3a1d1d;
-        }
-
-        .card h3 {
-            color: #d8d8d8;
-            font-size: 15px;
-            font-weight: bold;
-            margin-bottom: 6px;
-        }
-
-        .card-sub {
-            font-size: 11.5px;
-            color: #777777;
-            margin-bottom: 12px;
-        }
-
-        .card p {
-            color: #8c8c8c;
-            font-size: 12.5px;
-            line-height: 1.55;
-        }
-
-        .edu-box {
-            background-color: #161616;
-            border: 1px solid #252525;
-            border-radius: 6px;
-            padding: 10px 12px;
-            margin-bottom: 10px;
-        }
-
-        .edu-box strong {
-            display: block;
-            color: #e0e0e0;
-            font-size: 12.5px;
-            margin-bottom: 3px;
-        }
-
-        .edu-box span {
-            display: block;
-            color: #7a7a7a;
-            font-size: 11px;
-        }
-
-        .pill {
-            display: inline-block;
-            background-color: #181818;
-            border: 1px solid #2a2a2a;
-            color: #c2c2c2;
-            font-size: 11px;
-            padding: 4px 8px;
-            border-radius: 4px;
-            margin: 0 4px 6px 0;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .pill:hover {
-            border-color: #ff4444;
-            color: #ffffff;
-        }
-
-        /* Proje Kartları */
-        .project-card {
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .project-card:hover {
-            border-color: #ff4444;
-            transform: translateY(-3px);
-        }
-
-        .project-banner {
-            height: 110px;
-            border-radius: 6px;
-            background: linear-gradient(145deg, #251111, #121212 70%);
-            border: 1px solid #351818;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            margin-bottom: 14px;
-            overflow: hidden;
-        }
-
-        .project-banner svg {
-            width: 150px;
-            height: 76px;
-        }
-
-        .dash-anim {
-            stroke-dasharray: 8 6;
-            animation: dashFlow 3s linear infinite;
-        }
-
-        .project-index {
-            position: absolute;
-            right: 10px;
-            bottom: 8px;
-            font-size: 10.5px;
-            color: #7a7a7a;
-            font-weight: bold;
-        }
-
-        .project-desc {
-            margin-bottom: 12px;
-        }
-
-        .project-review {
-            margin-top: 12px;
-            padding-top: 10px;
-            border-top: 1px solid #202020;
-            font-size: 11.5px;
-            color: #888888;
-        }
-
-        .project-review strong {
-            display: block;
-            color: #ff5555;
-            font-size: 10.5px;
-            margin-bottom: 2px;
-        }
-
-        .project-actions {
-            display: flex;
-            gap: 8px;
-            margin-top: 14px;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary {
-            background-color: #ff4444;
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            padding: 7px 12px;
-            font-size: 11.5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background-color 0.2s ease;
-        }
-
-        .btn-primary:hover {
-            background-color: #e03232;
-        }
-
-        .btn-secondary {
-            background-color: #181818;
-            color: #cccccc;
-            border: 1px solid #2c2c2c;
-            border-radius: 5px;
-            padding: 7px 11px;
-            font-size: 11.5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: border-color 0.2s ease, color 0.2s ease;
-        }
-
-        .btn-secondary:hover {
-            border-color: #ff4444;
-            color: #ffffff;
-        }
-
-        /* Diller Bölümü */
-        .featured-lang {
-            background: linear-gradient(160deg, #1b1010, #111111 65%);
-            border-color: #461c1c;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            min-height: 175px;
-        }
-
-        .lang-badge {
-            display: inline-block;
-            background-color: #2b1313;
-            border: 1px solid #592222;
-            color: #ff6666;
-            font-size: 10px;
-            padding: 3px 8px;
-            border-radius: 4px;
-            width: fit-content;
-        }
-
-        .lang-big {
-            color: #ffffff !important;
-            font-size: 28px !important;
-            margin: 14px 0 6px !important;
-        }
-
-        .lang-dots {
-            margin-top: 14px;
-            border-top: 1px dashed #4a2020;
-            padding-top: 8px;
-            font-size: 11px;
-            color: #ff5555;
-            letter-spacing: 3px;
-        }
-
-        /* İletişim Bölümü */
-        .contact-card {
-            display: grid;
-            grid-template-columns: 0.9fr 1.3fr;
-            gap: 24px;
-            background-color: #111111;
-            border: 1px solid #222222;
-            border-radius: 8px;
-            padding: 22px;
-        }
-
-        .mail-box {
-            width: 34px;
-            height: 34px;
-            background-color: #261212;
-            border: 1px solid #471d1d;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin-bottom: 12px;
-        }
-
-        .form-row-two {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-
-        .form-group {
-            margin-bottom: 12px;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 11px;
-            color: #b8b8b8;
-            margin-bottom: 5px;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            background-color: #171717;
-            border: 1px solid #282828;
-            border-radius: 5px;
-            padding: 9px 11px;
-            color: #ffffff;
-            font-family: Arial, sans-serif;
-            font-size: 12px;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-color: #ff4444;
-        }
-
-        .submit-wrap {
-            display: flex;
-            justify-content: flex-end;
-            margin-top: 6px;
-        }
-
-        .submit-btn {
-            background-color: #ff4444;
-            color: #ffffff;
-            border: none;
-            border-radius: 5px;
-            padding: 8px 16px;
-            font-size: 11.5px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .submit-btn:hover {
-            background-color: #e03232;
-        }
-
-        /* Modal ve Canlı Proje Alanı */
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background-color: rgba(0, 0, 0, 0.85);
-            z-index: 1000;
-            align-items: center;
-            justify-content: center;
-            padding: 18px;
-        }
-
-        .modal-backdrop.open {
-            display: flex;
-        }
-
-        .modal-box {
-            background-color: #121212;
-            border: 1px solid #ff4444;
-            border-radius: 10px;
-            max-width: 720px;
-            width: 100%;
-            max-height: 90vh;
-            overflow-y: auto;
-            padding: 24px;
-            position: relative;
-        }
-
-        .modal-close {
-            position: absolute;
-            top: 12px;
-            right: 16px;
-            background: none;
-            border: none;
-            color: #ff4444;
-            font-size: 24px;
-            cursor: pointer;
-        }
-
-        .modal-box h3 {
-            color: #ff4444;
-            font-size: 21px;
-            margin: 4px 0 10px;
-        }
-
-        .modal-box p {
-            color: #c7c7c7;
-            font-size: 13px;
-            margin-bottom: 12px;
-        }
-
-        .live-box {
-            background-color: #0c0c0c;
-            border: 1px solid #262626;
-            border-radius: 8px;
-            padding: 14px;
-            margin: 14px 0 16px;
-        }
-
-        .live-controls {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 12px;
-        }
-
-        .live-input,
-        .live-select {
-            background-color: #171717;
-            border: 1px solid #2e2e2e;
-            color: #ffffff;
-            padding: 7px 10px;
-            border-radius: 5px;
-            font-size: 12px;
-            flex: 1;
-            min-width: 120px;
-        }
-
-        .live-table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 12.5px;
-        }
-
-        .live-table th,
-        .live-table td {
-            padding: 8px 8px;
-            border-bottom: 1px solid #222222;
-            text-align: left;
-            color: #dcdcdc;
-        }
-
-        .live-table th {
-            color: #ff5555;
-            font-size: 11px;
-        }
-
-        .badge-ok {
-            background: #14301f;
-            color: #5ee08b;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        .badge-warn {
-            background: #382214;
-            color: #ffb84d;
-            padding: 2px 7px;
-            border-radius: 4px;
-            font-size: 11px;
-            font-weight: bold;
-        }
-
-        @media (max-width: 860px) {
-            .hero-section {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .hero-right {
-                width: 100%;
-                justify-content: flex-start;
-            }
-            .quick-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-            .three-col,
-            .two-col,
-            .contact-card,
-            .form-row-two {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="1sayfa.css">
 </head>
 <body>
-    <div id="page-wrap">
 
-        <!-- Üst Bar -->
-        <header class="top-bar">
-            <div class="top-left">
-                <span class="top-dot"></span>
-                <span>KİŞİSEL PORTFÖY</span>
-            </div>
-            <div>TASARIM / GELİŞTİRME</div>
-        </header>
+    <div id="ana-kapsayici">
 
-        <!-- Hero Bölümü -->
-        <section class="hero-section">
-            <div class="hero-left">
-                <h1 class="hero-title">Merhabalar ben<br>Batuhan Uçar</h1>
-                <p class="hero-desc">Portföyüme hoş geldin! Burada üzerinde çalıştığım projeleri ve web tasarımla geliştirmeye yaklaşımımı bulabilirsin; fikirlerin varsa kodlamayı senin için ben yazarım.</p>
-
-                <div class="quick-label">HIZLI ERİŞİM</div>
-                <nav class="quick-grid" aria-label="Hızlı Erişim">
-                    <a href="#hakkimda" class="quick-card">
-                        <span class="quick-num"><span>01</span><span class="quick-arrow">&#8250;</span></span>
-                        <span class="quick-name">Hakkımda</span>
-                    </a>
-                    <a href="#egitimler" class="quick-card">
-                        <span class="quick-num"><span>02</span><span class="quick-arrow">&#8250;</span></span>
-                        <span class="quick-name">Eğitimler</span>
-                    </a>
-                    <a href="#yetenekler" class="quick-card">
-                        <span class="quick-num"><span>03</span><span class="quick-arrow">&#8250;</span></span>
-                        <span class="quick-name">Yetenekler</span>
-                    </a>
-                    <a href="#projeler" class="quick-card">
-                        <span class="quick-num"><span>04</span><span class="quick-arrow">&#8250;</span></span>
-                        <span class="quick-name">Projeler</span>
-                    </a>
-                    <a href="#diller" class="quick-card">
-                        <span class="quick-num"><span>05</span><span class="quick-arrow">&#8250;</span></span>
-                        <span class="quick-name">Diller</span>
-                    </a>
-                    <a href="#iletisim" class="quick-card">
-                        <span class="quick-num"><span>06</span><span class="quick-arrow">&#8250;</span></span>
-                        <span class="quick-name">İletişim</span>
-                    </a>
-                </nav>
-            </div>
-
-            <div class="hero-right">
-                <div class="radar-frame" aria-hidden="true">
-                    <svg viewBox="0 0 240 240" class="radar-svg">
-                        <rect x="6" y="6" width="228" height="228" rx="8" fill="none" stroke="#2c1616" stroke-width="1"/>
-                        <path d="M6 26 V6 H26" fill="none" stroke="#7a2626" stroke-width="1.5"/>
-                        <path d="M214 6 H234 V26" fill="none" stroke="#7a2626" stroke-width="1.5"/>
-                        <path d="M6 214 V234 H26" fill="none" stroke="#7a2626" stroke-width="1.5"/>
-                        <path d="M234 214 V234 H214" fill="none" stroke="#7a2626" stroke-width="1.5"/>
-
-                        <circle cx="120" cy="120" r="84" fill="none" stroke="#361919" stroke-width="1.2" stroke-dasharray="4 4" class="radar-ring-pulse"/>
-                        <circle cx="120" cy="120" r="56" fill="none" stroke="#471f1f" stroke-width="1.2"/>
-                        <circle cx="120" cy="120" r="26" fill="none" stroke="#612525" stroke-width="1.2"/>
-
-                        <line x1="120" y1="20" x2="120" y2="220" stroke="#2f1717" stroke-width="1"/>
-                        <line x1="20" y1="120" x2="220" y2="120" stroke="#2f1717" stroke-width="1"/>
-
-                        <g class="radar-sweep">
-                            <defs>
-                                <linearGradient id="sweepGrad" x1="0" y1="0" x2="1" y2="0">
-                                    <stop offset="0%" stop-color="#ff4444" stop-opacity="0"/>
-                                    <stop offset="100%" stop-color="#ff4444" stop-opacity="0.35"/>
-                                </linearGradient>
-                            </defs>
-                            <path d="M120 120 L120 36 A84 84 0 0 1 179 61 Z" fill="url(#sweepGrad)"/>
-                            <line x1="120" y1="120" x2="179" y2="61" stroke="#ff4444" stroke-width="2"/>
-                        </g>
-                        <circle cx="120" cy="120" r="3.5" fill="#ff4444"/>
-                    </svg>
-                </div>
-            </div>
-        </section>
-
-        <hr class="section-divider">
-
-        <!-- 01 / PROFİL -->
-        <section id="hakkimda">
-            <div class="section-meta">
-                <span class="section-tag">&#8212; 01 / PROFİL</span>
-                <span class="section-sub">11. SINIF WEB TASARIM</span>
-            </div>
-            <h2 class="section-title">Hakkımda &amp; Eğitimler &amp; Yetenekler</h2>
-
-            <div class="three-col">
-                <div class="card">
-                    <h3>Hakkımda</h3>
-                    <p>Ben Batuhan Uçar. Tasarım ile geliştirmenin kesişiminde, kullanımı kolay ve detayları özenle düşünülmüş web arayüzleri üretmeye odaklanıyorum.</p>
-                </div>
-
-                <div id="egitimler" class="card">
-                    <h3>Eğitimler</h3>
-                    <p class="card-sub">Eğitim geçmişi ve öne çıkan alan</p>
-                    <div class="edu-box">
-                        <strong>Web Geliştirme</strong>
-                        <span>Programlama ve arayüz temelleri</span>
-                    </div>
-                    <div class="edu-box">
-                        <strong>Arayüz Tasarımı</strong>
-                        <span>Kullanıcı deneyimi ve düzen yapısı</span>
-                    </div>
-                </div>
-
-                <div id="yetenekler" class="card">
-                    <h3>Yetenekler</h3>
-                    <p class="card-sub">Tasarım ve ön yüz geliştirme</p>
-                    <div>
-                        <span class="pill">Figma</span>
-                        <span class="pill">UI Tasarımı</span>
-                        <span class="pill">Prototipleme</span>
-                        <span class="pill">HTML</span>
-                        <span class="pill">CSS</span>
-                        <span class="pill">C++</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <hr class="section-divider">
-
-        <!-- 02 / ÇALIŞMALAR -->
-        <section id="projeler">
-            <div class="section-meta">
-                <span class="section-tag">&#8212; 02 / ÇALIŞMALAR</span>
-                <span class="section-sub">ÖRNEK PROJELER</span>
-            </div>
-            <h2 class="section-title">Projelerim</h2>
-
-            <div class="three-col">
-                <!-- Proje 1: Spor Salonu -->
-                <article class="card project-card" onclick="openProject(1)">
-                    <div>
-                        <div class="project-banner">
-                            <svg viewBox="0 0 150 76" aria-hidden="true">
-                                <ellipse cx="75" cy="38" rx="54" ry="18" fill="none" stroke="#ff5555" stroke-width="1.4" transform="rotate(-12 75 38)"/>
-                                <ellipse cx="75" cy="38" rx="34" ry="25" fill="none" stroke="#9e3232" stroke-width="1.2" class="dash-anim" transform="rotate(16 75 38)"/>
-                                <circle cx="75" cy="38" r="4" fill="#ff5555"/>
-                            </svg>
-                            <span class="project-index">01</span>
-                        </div>
-                        <h3>Spor Salonu</h3>
-                        <p class="project-desc">Birçok spor salonunun sorunu olan sistem gecikmesi veya karmaşık arayüzlere karşı hızlı, sade ve ihtiyaca göre güncellenebilir otomasyon yapısı.</p>
-                        <div>
-                            <span class="pill">C++</span>
-                            <span class="pill">HTML</span>
-                            <span class="pill">CSS</span>
-                        </div>
-                        <div class="project-review">
-                            <strong>İnceleme</strong>
-                            Rahat ve hızlı kullanım için gecikmesiz sayfa
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <button type="button" class="btn-primary" onclick="event.stopPropagation(); openProject(1)">İçinde Aç</button>
-                        <button type="button" class="btn-secondary" onclick="event.stopPropagation(); openNewTab(1)">Yeni Sekmede Aç &#8599;</button>
-                    </div>
-                </article>
-
-                <!-- Proje 2: Elbise Giyim ve Stok -->
-                <article class="card project-card" onclick="openProject(2)">
-                    <div>
-                        <div class="project-banner">
-                            <svg viewBox="0 0 150 76" aria-hidden="true">
-                                <rect x="34" y="12" width="82" height="52" rx="5" fill="none" stroke="#ff5555" stroke-width="1.4"/>
-                                <line x1="34" y1="24" x2="116" y2="24" stroke="#6e2424" stroke-width="1.2"/>
-                                <rect x="44" y="32" width="26" height="22" rx="3" fill="none" stroke="#ff7777" stroke-width="1.2"/>
-                                <line x1="78" y1="35" x2="106" y2="35" stroke="#ff5555" stroke-width="1.5"/>
-                                <line x1="78" y1="44" x2="98" y2="44" stroke="#9e3232" stroke-width="1.3"/>
-                            </svg>
-                            <span class="project-index">02</span>
-                        </div>
-                        <h3>Elbise Giyim ve Stok</h3>
-                        <p class="project-desc">Yeni sezon modalar, farklı giyim kategorileri ve stok/mağaza/e-ticaret akışlarını tek noktada buluşturan modern arayüz çalışması.</p>
-                        <div>
-                            <span class="pill">Figma</span>
-                            <span class="pill">C++</span>
-                            <span class="pill">HTML</span>
-                            <span class="pill">CSS</span>
-                        </div>
-                        <div class="project-review">
-                            <strong>İnceleme</strong>
-                            En hızlı giyim ve stok takip rahatlığı
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <button type="button" class="btn-primary" onclick="event.stopPropagation(); openProject(2)">İçinde Aç</button>
-                        <button type="button" class="btn-secondary" onclick="event.stopPropagation(); openNewTab(2)">Yeni Sekmede Aç &#8599;</button>
-                    </div>
-                </article>
-
-                <!-- Proje 3: Akış Paneli -->
-                <article class="card project-card" onclick="openProject(3)">
-                    <div>
-                        <div class="project-banner">
-                            <svg viewBox="0 0 150 76" aria-hidden="true">
-                                <rect x="32" y="12" width="86" height="52" rx="5" fill="none" stroke="#ff5555" stroke-width="1.4"/>
-                                <line x1="32" y1="24" x2="118" y2="24" stroke="#6e2424" stroke-width="1.2"/>
-                                <rect x="42" y="32" width="18" height="22" rx="2" fill="none" stroke="#8a2c2c" stroke-width="1.1"/>
-                                <polyline points="68,48 82,38 95,43 109,32" fill="none" stroke="#ff5555" stroke-width="2"/>
-                                <circle cx="109" cy="32" r="3" fill="#ff7777"/>
-                            </svg>
-                            <span class="project-index">03</span>
-                        </div>
-                        <h3>Akış Paneli</h3>
-                        <p class="project-desc">7/24 açık veya kapalı otopark ve araç güvenliği akışlarını düzenli ve anlaşılır şekilde takip etmeye yönelik panel tasarımı.</p>
-                        <div>
-                            <span class="pill">HTML</span>
-                            <span class="pill">C++</span>
-                            <span class="pill">CSS</span>
-                        </div>
-                        <div class="project-review">
-                            <strong>İnceleme</strong>
-                            Güvenli takip ve net durum görünümü
-                        </div>
-                    </div>
-                    <div class="project-actions">
-                        <button type="button" class="btn-primary" onclick="event.stopPropagation(); openProject(3)">İçinde Aç</button>
-                        <button type="button" class="btn-secondary" onclick="event.stopPropagation(); openNewTab(3)">Yeni Sekmede Aç &#8599;</button>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <hr class="section-divider">
-
-        <!-- 03 / DİLLER -->
-        <section id="diller">
-            <div class="section-meta">
-                <span class="section-tag">&#8212; 03 / DİLLER</span>
-                <span class="section-sub">KULLANIM VE İLETİŞİM</span>
-            </div>
-            <h2 class="section-title">Kullandığım Diller</h2>
-
-            <div class="two-col">
-                <div class="card featured-lang">
-                    <div>
-                        <span class="lang-badge">En Çok Kullandığım Dil</span>
-                        <h3 class="lang-big">HTML</h3>
-                        <p>Hızlı sonuç veren ve sağlam web yapıları için.</p>
-                    </div>
-                    <div class="lang-dots">&#9644;&#9644;&#9644;&#9644;&#9644;&#9644;&#9644;&#9644;&#9644;&#9644;&#9644;&#9644;</div>
-                </div>
-
-                <div class="card">
-                    <div class="form-group">
-                        <p class="card-sub">Yazılım ve İşaretleme</p>
-                        <span class="pill">C++</span>
-                        <span class="pill">HTML</span>
-                        <span class="pill">CSS</span>
-                    </div>
-                    <div class="form-group" style="margin-bottom:0;">
-                        <p class="card-sub">İletişim</p>
-                        <span class="pill">Türkçe</span>
-                        <span class="pill">İngilizce</span>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <hr class="section-divider">
-
-        <!-- 04 / İLETİŞİM -->
-        <section id="iletisim">
-            <div class="section-meta">
-                <span class="section-tag">&#8212; 04 / İLETİŞİM</span>
-            </div>
-            <h2 class="section-title">Bana Ulaşın</h2>
-
-            <div class="contact-card">
-                <div>
-                    <div class="mail-box" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" width="17" height="17">
-                            <rect x="2" y="4" width="20" height="16" rx="2" fill="none" stroke="#ff5555" stroke-width="1.8"/>
-                            <polyline points="3,5 12,13 21,5" fill="none" stroke="#ff5555" stroke-width="1.8"/>
-                        </svg>
-                    </div>
-                    <h3>Bir fikrin mi var?</h3>
-                    <p>Bir proje fikrini, iş birliği teklifini ya da merak ettiğin bir konuyu benimle paylaşabilirsin.</p>
-                </div>
-
-                <form onsubmit="handleContact(event)">
-                    <div class="form-row-two">
-                        <div class="form-group">
-                            <label for="adsoyad">Ad Soyad</label>
-                            <input id="adsoyad" type="text" placeholder="Adın ve soyadın">
-                        </div>
-                        <div class="form-group">
-                            <label for="eposta">E-posta</label>
-                            <input id="eposta" type="email" placeholder="ornek@eposta.com">
-                        </div>
-                    </div>
-                    <div class="form-group">
-                        <label for="konu">Konu</label>
-                        <input id="konu" type="text" placeholder="Ne hakkında yazıyorsun?">
-                    </div>
-                    <div class="form-group">
-                        <label for="mesaj">Mesaj</label>
-                        <textarea id="mesaj" rows="4" placeholder="Mesajını buraya yaz..."></textarea>
-                    </div>
-                    <div class="submit-wrap">
-                        <button type="submit" class="submit-btn">Mesajı Gönder &#8599;</button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
-    </div>
-
-    <!-- Sayfa İçi Proje Penceresi -->
-    <div id="projectModal" class="modal-backdrop" onclick="closeProject()">
-        <div class="modal-box" onclick="event.stopPropagation()">
-            <button type="button" class="modal-close" onclick="closeProject()">&times;</button>
-            <span id="mTag" class="section-tag"></span>
-            <h3 id="mTitle"></h3>
-            <p id="mDesc"></p>
-            <div id="mPills"></div>
-            <p id="mReview" style="margin-top:10px;color:#ff7777;font-size:12px;"></p>
-
-            <div id="mLiveArea" class="live-box"></div>
-
-            <div class="project-actions">
-                <button type="button" class="btn-primary" id="mNewTabBtn">Yeni Sekmede Aç &#8599;</button>
-                <button type="button" class="btn-secondary" onclick="closeProject()">Kapat</button>
-            </div>
+        <div class="ust-bar">
+            <span class="sol-etiket">KİŞİSEL PORTFÖY</span>
+            <span class="sag-etiket">TASARIM / GELİŞTİRME</span>
         </div>
-    </div>
 
-    <script>
-        const projectData = {
-            1: {
-                tag: "&#8212; PROJE 01 / SPOR SALONU",
-                title: "Spor Salonu",
-                desc: "Birçok spor salonunun sorunu olan sistem gecikmesi veya karmaşık arayüzlere karşı hızlı, sade ve ihtiyaca göre güncellenebilir otomasyon yapısı.",
-                review: "İnceleme: Rahat ve hızlı kullanım için gecikmesiz sayfa",
-                pills: ["C++", "HTML", "CSS"]
-            },
-            2: {
-                tag: "&#8212; PROJE 02 / ELBİSE GİYİM VE STOK",
-                title: "Elbise Giyim ve Stok",
-                desc: "Yeni sezon modalar, farklı giyim kategorileri ve stok/mağaza/e-ticaret akışlarını tek noktada buluşturan modern arayüz çalışması.",
-                review: "İnceleme: En hızlı giyim ve stok takip rahatlığı",
-                pills: ["Figma", "C++", "HTML", "CSS"]
-            },
-            3: {
-                tag: "&#8212; PROJE 03 / AKIŞ PANELİ",
-                title: "Akış Paneli",
-                desc: "7/24 açık veya kapalı otopark ve araç güvenliği akışlarını düzenli ve anlaşılır şekilde takip etmeye yönelik panel tasarımı.",
-                review: "İnceleme: Güvenli takip ve net durum görünümü",
-                pills: ["HTML", "C++", "CSS"]
-            }
-        };
+        <div class="giris-bolumu">
+            <h1>Merhabalar ben <br> Batuhan Uçar</h1>
+            <p class="aciklama">sayfama hoşgeldiniz bu sayfamda size kusursuz bir hizmet sunmak için hazırım fikirleriniz olabilir ama belki kodlama bilmiyorsanız sorun değil sizin yerinize ben yzarım siz bulun ben yazayım .</p>
+            
+            <p class="kucuk-baslik">HIZLI ERİŞİM</p>
+            <ul class="hizli-menu">
+                <li><a href="#hakkimda">01 <br> <strong>Hakkımda</strong></a></li>
+                <li><a href="#hakkimda">02 <br> <strong>Eğitimler</strong></a></li>
+                <li><a href="#hakkimda">03 <br> <strong>Yetenekler</strong></a></li>
+                <li><a href="#projeler">04 <br> <strong>Projeler</strong></a></li>
+                <li><a href="#diller">05 <br> <strong>Diller</strong></a></li>
+                <li><a href="#iletisim">06 <br> <strong>İletişim</strong></a></li>
+            </ul>
+        </div>
 
-        let members = [
-            { name: "Ahmet Yılmaz", plan: "Aylık", days: 24 },
-            { name: "Zeynep Demir", plan: "3 Aylık", days: 78 }
-        ];
+        <hr class="ayirici">
 
-        let stockItems = [
-            { name: "Oversize Tişört", cat: "Tişört", price: 450, qty: 16 },
-            { name: "Kargo Pantolon", cat: "Pantolon", price: 890, qty: 8 },
-            { name: "Kışlık Kaban", cat: "Dış Giyim", price: 2150, qty: 4 }
-        ];
+        <div id="hakkimda" class="bolum">
+            <span class="bolum-no">— 01 / PROFİL</span>
+            <h2>Hakkımda & Eğitimler & Yetenekler</h2>
 
-        let parkingCars = [
-            { plate: "34 ABC 101", zone: "Kapalı - A2", time: "10:15", status: "İçeride" },
-            { plate: "34 KLM 452", zone: "Açık - B1", time: "11:05", status: "İçeride" }
-        ];
-
-        function renderGym(targetId) {
-            const box = document.getElementById(targetId);
-            const rows = members.map((m, idx) => `
+            <table class="uc-sutun-tablo">
                 <tr>
-                    <td>${m.name}</td>
-                    <td>${m.plan}</td>
-                    <td><span class="${m.days > 7 ? 'badge-ok' : 'badge-warn'}">${m.days} Gün</span></td>
-                    <td><button type="button" class="btn-secondary" style="padding:3px 8px;" onclick="members[${idx}].days+=30; renderGym('${targetId}')">+30 Gün</button></td>
-                </tr>
-            `).join("");
-            box.innerHTML = `
-                <div style="color:#fff;font-weight:bold;margin-bottom:8px;">Spor Salonu Üye &amp; Süre Takibi</div>
-                <div class="live-controls">
-                    <input class="live-input" id="gymName" placeholder="Üye Adı Soyadı">
-                    <select class="live-select" id="gymPlan">
-                        <option>Aylık</option>
-                        <option>3 Aylık</option>
-                        <option>Yıllık</option>
-                    </select>
-                    <button type="button" class="btn-primary" onclick="addMember('${targetId}')">Üye Ekle</button>
-                </div>
-                <table class="live-table">
-                    <thead><tr><th>Üye</th><th>Paket</th><th>Kalan</th><th>İşlem</th></tr></thead>
-                    <tbody>${rows}</tbody>
-                </table>
-            `;
-        }
-
-        function addMember(targetId) {
-            const name = document.getElementById("gymName").value.trim();
-            const plan = document.getElementById("gymPlan").value;
-            if (!name) return;
-            const days = plan === "Yıllık" ? 365 : plan === "3 Aylık" ? 90 : 30;
-            members.unshift({ name, plan, days });
-            renderGym(targetId);
-        }
-
-        function renderFashion(targetId) {
-            const box = document.getElementById(targetId);
-            const rows = stockItems.map((s, idx) => `
-                <tr>
-                    <td>${s.name}</td>
-                    <td>${s.cat}</td>
-                    <td>${s.price} &#8378;</td>
-                    <td><span class="${s.qty > 5 ? 'badge-ok' : 'badge-warn'}">${s.qty} Adet</span></td>
-                    <td>
-                        <button type="button" class="btn-secondary" style="padding:2px 7px;" onclick="stockItems[${idx}].qty++; renderFashion('${targetId}')">+</button>
-                        <button type="button" class="btn-secondary" style="padding:2px 7px;" onclick="if(stockItems[${idx}].qty>0)stockItems[${idx}].qty--; renderFashion('${targetId}')">-</button>
+                    <td class="kart">
+                        <h3>Hakkımda</h3>
+                        <p>merhabalar Ben Batuhan Uçar.web Tasarım ile geliştirmenin kesişiminde, kullanımı kolay ve detayları özenle düşünülmüş web arayüzleri üretmeye odaklanıyorum.</p>
+                    </td>
+                    <td class="kart">
+                        <h3>Eğitimler</h3>
+                        <p class="alt-yazi">İlgili gelişim alanları</p>
+                        <div class="ic-kutu">
+                            <strong>Web Geliştirme</strong><br>
+                            <span>Programlama temelleri</span>
+                            <span>HTML/CSS temelleri</span>
+                        </div>
+                        <div class="ic-kutu">
+                            <strong>Arayüz Tasarımı</strong><br>
+                            <span>Kullanıcı deneyimi odaklı</span>
+                            <span>temel html/css kullanıcı odaklı</span>
+                        </div>
+                    </td>
+                    <td class="kart">
+                        <h3>Yetenekler</h3>
+                        <p class="alt-yazi">Tasarım ve ön yüz geliştirme</p>
+                        <span class="etiket">Figma</span>
+                        <span class="etiket">UI Tasarımı</span>
+                        <span class="etiket">Prototipleme</span>
+                        <span class="etiket">React</span>
+                        <span class="etiket">c+</span>
+                        <span class="etiket">Duyarlı Tasarım</span>
+                        <span class="etiket">HTML</span>
+                        <span class="etiket">CSS</span>
+                        <span class="etiket">python</span>
                     </td>
                 </tr>
-            `).join("");
-            box.innerHTML = `
-                <div style="color:#fff;font-weight:bold;margin-bottom:8px;">Elbise Giyim ve Stok Yönetimi</div>
-                <div class="live-controls">
-                    <input class="live-input" id="fashName" placeholder="Ürün Adı">
-                    <select class="live-select" id="fashCat">
-                        <option>Tişört</option>
-                        <option>Pantolon</option>
-                        <option>Dış Giyim</option>
-                    </select>
-                    <input class="live-input" id="fashPrice" type="number" placeholder="Fiyat (&#8378;)" style="max-width:105px;">
-                    <button type="button" class="btn-primary" onclick="addStock('${targetId}')">Ürün Ekle</button>
-                </div>
-                <table class="live-table">
-                    <thead><tr><th>Ürün</th><th>Kategori</th><th>Fiyat</th><th>Stok</th><th>Adet</th></tr></thead>
-                    <tbody>${rows}</tbody>
-                </table>
-            `;
-        }
+            </table>
+        </div>
 
-        function addStock(targetId) {
-            const name = document.getElementById("fashName").value.trim();
-            const cat = document.getElementById("fashCat").value;
-            const price = parseInt(document.getElementById("fashPrice").value, 10) || 0;
-            if (!name) return;
-            stockItems.unshift({ name, cat, price, qty: 10 });
-            renderFashion(targetId);
-        }
+        <hr class="ayirici">
 
-        function renderFlow(targetId) {
-            const box = document.getElementById(targetId);
-            const rows = parkingCars.map((c, idx) => `
+        <div id="projeler" class="bolum">
+            <span class="bolum-no">— 02 / ÇALIŞMALAR</span>
+            <h2>Projelerim</h2>
+
+            <table class="uc-sutun-tablo">
                 <tr>
-                    <td>${c.plate}</td>
-                    <td>${c.zone}</td>
-                    <td>${c.time}</td>
-                    <td><span class="${c.status === 'İçeride' ? 'badge-ok' : 'badge-warn'}">${c.status}</span></td>
-                    <td><button type="button" class="btn-secondary" style="padding:3px 8px;" onclick="parkingCars[${idx}].status=(parkingCars[${idx}].status==='İçeride'?'Çıkış Yaptı':'İçeride'); renderFlow('${targetId}')">Durum</button></td>
+                    <td class="kart">
+                        <div class="proje-gorsel">01</div>
+                        <h3>spor salonu</h3>
+                        <p>Bir çok spor salonun sorunu olan sistem gecikmesi veya kullandı uygulamanın karmaşık ve yenilere uygun olmaması ama bu otomasyon kodu ise istediği ekle kadır ve ya yenile bizim fikirler ise sizin .</p>
+                        <span class="etiket">C+</span>
+                        <span class="etiket">html</span>
+                        <span class="etiket"> CSS</span>
+                        <p class="inceleme"><strong>İnceleme:</strong> rahat ve hızlı bir sayfa için gecikemsiz sayfa</p>
+                    </td>
+                    <td class="kart">
+                        <div class="proje-gorsel">02</div>
+                        <h3>Elbise giyim ve stok</h3>
+                        <p>bir çok elbise yeni modalar ve ya sizin kendi modanızı oluşturun bir çok elbiseler tişört modelleri pantalon modelleri  kazak türlerimiz kaban mont sıfır kollu içlik şort eşofman iç giyim ve diğer markalırın popüler ve moda olan eşyalar hepsi bizde ister mağzada isterseniz web sitemizde istersende e-ticaret uygulamalardan bizi tercih ve alışveriş yapabilirsiniz.</p>
+                        <span class="etiket">Figma</span>
+                        <span class="etiket">C+</span>
+                        <span class="etiket">html</span>
+                        <span class="etiket">Css</span>
+                        <p class="inceleme"><strong>İnceleme:</strong> en hızlı giyim ve moda rahtlığı .</p>
+                    </td> 
+                    <td class="kart">
+                        <div class="proje-gorsel">03</div>
+                        <h3>Akış Paneli</h3>
+                        <p>bir çok alanda gittiğimiz yerleri arabınızla giderseniz peki güvenle nereyemi bırakacan mahhale aralarımı cadde mi yoksa yolun ortasınamı bunlara hiç gerek yok siz istediğiniz yerlerde 7/24 açık ve ya kapalı otoparkla sizin aracın güvenliğinize sahip çıkarız siz gitdiğiniz yerde mutlu ve endişelenmeden yapın aracınız bizde güvenle durumları.</p>
+                        <span class="etiket">html</span>
+                        <span class="etiket">C+</span>
+                        <span class="etiket">CSS</span>
+                        <p class="inceleme"><strong>İnceleme:</strong> güvenmek sizin için rahtlık olsun .</p>
+                    </td>
                 </tr>
-            `).join("");
-            box.innerHTML = `
-                <div style="color:#fff;font-weight:bold;margin-bottom:8px;">7/24 Otopark ve Güvenlik Akış Paneli</div>
-                <div class="live-controls">
-                    <input class="live-input" id="carPlate" placeholder="Plaka (Örn: 34 XYZ 99)">
-                    <select class="live-select" id="carZone">
-                        <option>Kapalı - A1</option>
-                        <option>Kapalı - A2</option>
-                        <option>Açık - B1</option>
-                    </select>
-                    <button type="button" class="btn-primary" onclick="addCar('${targetId}')">Araç Girişi</button>
-                </div>
-                <table class="live-table">
-                    <thead><tr><th>Plaka</th><th>Bölge</th><th>Saat</th><th>Durum</th><th>İşlem</th></tr></thead>
-                    <tbody>${rows}</tbody>
+            </table>
+        </div>
+
+        <hr class="ayirici">
+
+        <div id="diller" class="bolum">
+            <span class="bolum-no">— 03 / DİLLER</span>
+            <h2>Kullandığım Diller</h2>
+
+            <table class="iki-sutun-tablo">
+                <tr>
+                    <td class="kart vurgu-kart">
+                        <span class="etiket">En Çok Kullandığım Dil</span>
+                        <h3 class="buyuk-dil">Html </h3>
+                        <p>en hızlısobuç ev güvenilir dil.</p>
+                    </td>
+                    <td class="kart">
+                        <p><strong>Yazılım ve İşaretleme</strong></p>
+                        <span class="etiket">C+</span>
+                        <span class="etiket">HTML</span>
+                        <span class="etiket">CSS</span>
+                        <br><br>
+                        <p><strong>İletişim</strong></p>
+                        <span class="etiket">Türkçe</span>
+                        <span class="etiket">İngilizce</span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <hr class="ayirici">
+
+        <div id="iletisim" class="bolum">
+            <span class="bolum-no">— 04 / İLETİŞİM</span>
+            <h2>Bana Ulaşın</h2>
+
+            <div class="kart">
+                <table class="iki-sutun-tablo">
+                    <tr>
+                        <td class="iletisim-sol">
+                            <h3>Bir fikrin mi var?</h3>
+                            <p>Bir proje fikrini, iş birliği teklifini ya da merak ettiğin bir konuyu benimle paylaşabilirsin.</p>
+                        </td>
+                        <td class="iletisim-sag">
+                            <form action="#" method="post">
+                                <label>Ad Soyad</label><br>
+                                <input type="text" name="adsoyad" placeholder="Adın ve soyadın"><br><br>
+
+                                <label>E-posta</label><br>
+                                <input type="email" name="eposta" placeholder="ornek@eposta.com"><br><br>
+
+                                <label>Konu</label><br>
+                                <input type="text" name="konu" placeholder="Ne hakkında yazıyorsun?"><br><br>
+
+                                <label>Mesaj</label><br>
+                                <textarea name="mesaj" rows="4" placeholder="Mesajını buraya yaz..."></textarea><br><br>
+
+                                <input type="submit" value="Mesajı Gönder" class="gonder-btn">
+                            </form>
+                        </td>
+                    </tr>
                 </table>
-            `;
-        }
+            </div>
+        </div>
 
-        function addCar(targetId) {
-            const plate = document.getElementById("carPlate").value.trim().toUpperCase();
-            const zone = document.getElementById("carZone").value;
-            if (!plate) return;
-            const now = new Date();
-            const time = now.getHours().toString().padStart(2, "0") + ":" + now.getMinutes().toString().padStart(2, "0");
-            parkingCars.unshift({ plate, zone, time, status: "İçeride" });
-            renderFlow(targetId);
-        }
-
-        function openProject(id) {
-            const p = projectData[id];
-            if (!p) return;
-            document.getElementById("mTag").innerHTML = p.tag;
-            document.getElementById("mTitle").textContent = p.title;
-            document.getElementById("mDesc").textContent = p.desc;
-            document.getElementById("mReview").textContent = p.review;
-            document.getElementById("mPills").innerHTML = p.pills.map(t => `<span class="pill">${t}</span>`).join("");
-
-            if (id === 1) renderGym("mLiveArea");
-            if (id === 2) renderFashion("mLiveArea");
-            if (id === 3) renderFlow("mLiveArea");
-
-            document.getElementById("mNewTabBtn").onclick = () => openNewTab(id);
-            document.getElementById("projectModal").classList.add("open");
-        }
-
-        function closeProject() {
-            document.getElementById("projectModal").classList.remove("open");
-        }
-
-        function openNewTab(id) {
-            const p = projectData[id];
-            if (!p) return;
-            const win = window.open("", "_blank");
-            if (!win) {
-                alert("Tarayıcı yeni sekmeyi engelledi. Lütfen izin verin veya 'İçinde Aç' butonunu kullanın.");
-                return;
-            }
-            win.document.open();
-            win.document.write(`<!DOCTYPE html>
-<html lang="tr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${p.title} - Batuhan Uçar</title>
-    <style>
-        body { background:#090909; color:#d4d4d4; font-family:Arial,sans-serif; margin:0; padding:36px 20px; display:flex; justify-content:center; }
-        .box { max-width:740px; width:100%; background:#111111; border:1px solid #3a1a1a; border-radius:10px; padding:28px; }
-        .tag { color:#ff4444; font-size:11px; font-weight:bold; letter-spacing:1.2px; }
-        h1 { color:#ff4444; font-size:32px; margin:10px 0 12px; }
-        p { line-height:1.65; font-size:14px; color:#b5b5b5; margin-bottom:16px; }
-        .pill { display:inline-block; background:#181818; border:1px solid #2b2b2b; color:#fff; padding:4px 10px; border-radius:4px; margin-right:6px; font-size:12px; }
-        .rev { color:#ff6666; font-size:13px; margin:14px 0 18px; }
-        .note { background:#0d0d0d; border:1px solid #232323; border-radius:7px; padding:14px; font-size:13px; color:#a8a8a8; }
-        .close-btn { margin-top:20px; background:#ff4444; color:#fff; border:none; padding:9px 16px; border-radius:5px; font-weight:bold; cursor:pointer; }
-    </style>
-</head>
-<body>
-    <div class="box">
-        <div class="tag">${p.tag}</div>
-        <h1>${p.title}</h1>
-        <p>${p.desc}</p>
-        <div>${p.pills.map(t => `<span class="pill">${t}</span>`).join("")}</div>
-        <div class="rev">${p.review}</div>
-        <div class="note">Canlı veri ekleme ve düzenleme işlemlerini ana sayfadaki <strong>İçinde Aç</strong> penceresinde yapabilirsin.</div>
-        <button type="button" class="close-btn" onclick="window.close()">Sekmeyi Kapat</button>
     </div>
-</body>
-</html>`);
-            win.document.close();
-        }
-
-        function handleContact(e) {
-            e.preventDefault();
-            alert("Mesaj formun hazırlandı (statik GitHub Pages yayını için form servisi bağlayabilirsin).");
-        }
-    </script>
 </body>
 </html>
